@@ -8520,6 +8520,113 @@
      }
     ]
    }
+  },
+  {
+   "id": "46-multiple-testing",
+   "pillar": "Systems",
+   "label": "Lesson 46 · Systems",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Backtesting traps",
+     "title": "Test **20** strategies with zero edge. One will still look like a **winner**.",
+     "sub": "Why the best of many backtests is the one to doubt most."
+    },
+    {
+     "type": "text",
+     "title": "The experiment",
+     "body": "Picture 20 strategies that are pure coin flips: each trade wins or loses 1R, 50/50. No edge at all.\nRun each for 100 trades. **59 or more** wins looks impressive, yet a pure coin gets there **4.4%** of the time.",
+     "callout": "On its own, 59 wins out of 100 looks like skill."
+    },
+    {
+     "type": "chart",
+     "title": "More tests, more flukes",
+     "body": "Chance that at least one zero-edge strategy wins 59+ of its 100 trades.",
+     "chart": {
+      "kind": "bar",
+      "title": "Chance of at least one fluke",
+      "categories": [
+       "1",
+       "5",
+       "10",
+       "20",
+       "50",
+       "100"
+      ],
+      "values": [
+       4.4,
+       20.3,
+       36.4,
+       59.6,
+       89.6,
+       98.9
+      ],
+      "value_format": "{:.0f}%",
+      "highlight": [
+       3
+      ],
+      "x_label": "Strategies tested",
+      "label_all": true
+     },
+     "note": "Math: exact binomial odds, 50/50 trades of 1R. Not market data."
+    },
+    {
+     "type": "stat",
+     "kicker": "Best of 20 coin-flip strategies",
+     "value": "59",
+     "label": "wins out of 100 is the typical best result, with zero edge.",
+     "body": "59 wins and 41 losses at 1R is **+18R** on paper. All of it luck."
+    },
+    {
+     "type": "formula",
+     "title": "The fluke formula",
+     "formula": "Chance of a fluke =\n1 − (1 − p)^N",
+     "body": "p is the chance one strategy fools you. N is how many you tried.\nWith p = 4.4% and N = 20, that's about **60%**. Every extra idea, tweak or setting adds to N."
+    },
+    {
+     "type": "checklist",
+     "title": "Before you trust your best test",
+     "items": [
+      "Count every version you tried, not just the winner",
+      "Expect the best of many tests to do worse going forward",
+      "Check it on data you never used while choosing it",
+      "Ask for a bigger edge when you tested many ideas",
+      "Prefer simple rules with few settings"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Your best backtest might just be your luckiest one.\n\nA thought experiment: take 20 strategies that are pure coin flips. Each trade wins or loses 1R, 50/50, no edge at all. Run each for 100 trades.\n\nOne coin-flip strategy wins 59 or more of its 100 trades only 4.4% of the time. But test more of them and the odds that at least one does climb fast:\n• 5 tested → 20.3%\n• 20 tested → 59.6%\n• 100 tested → 98.9%\n\nThe best of 20 typically wins about 59 of 100. That's +18R on paper, from pure luck.\n\nEvery new idea, tweak or setting you try is another test. So keep count, and always check the winner on data you never used to pick it.\n\n(Pure probability math with made-up coin-flip strategies, not market data.)\n\nHow many versions did you test before your current system? Save this for your next backtest.",
+   "hashtags": [
+    "#backtesting",
+    "#systematictrading",
+    "#algotrading",
+    "#probability",
+    "#tradingeducation"
+   ],
+   "reel": {
+    "kicker": "Backtesting traps",
+    "hook": "Test **20** zero-edge strategies and one will usually win **59** of 100 trades.",
+    "chart_slide": 3,
+    "chart_kicker": "Chance of at least one fluke",
+    "scenes": [
+     {
+      "lines": [
+       "One coin-flip strategy: **4.4%**",
+       "Test 20 of them: **59.6%**",
+       "Best of 20: about **+18R**"
+      ]
+     },
+     {
+      "big": [
+       "The best of many backtests",
+       "is the one to **doubt** most."
+      ]
+     }
+    ]
+   }
   }
  ]
 }

@@ -1,0 +1,17 @@
+Risking 1% per trade feels safe. But what if all your trades are really the same trade?
+
+Take 5 trades, each risking 1%, each with a 50% chance of hitting its stop. If they're independent, the chance all 5 lose together is about 3%.
+
+If they move together (five bank stocks, or five bullish bets on one index), they win or lose as one. Now the chance of losing the full 5% is 50%.
+
+Your risk isn't just per trade. It's per idea. Group related positions and set a limit for the whole group.
+
+(Probability math with assumed numbers, not real results.)
+
+How many of your open trades depend on the same thing?
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#riskmanagement #positionsizing #tradingrules #tradingeducation #stockmarketindia
