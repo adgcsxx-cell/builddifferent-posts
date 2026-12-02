@@ -6716,7 +6716,28 @@
     "#systematictrading",
     "#riskmanagement",
     "#tradingeducation"
-   ]
+   ],
+   "reel": {
+    "kicker": "Trading discipline",
+    "hook": "Pilots run a checklist before every flight. **Traders should too.**",
+    "scenes": [
+     {
+      "kicker": "Before every trade",
+      "lines": [
+       "Do my **written rules** allow it?",
+       "Where's my **stop**, and why there?",
+       "Is my **size** set from that stop?",
+       "Am I within my **daily loss limit**?"
+      ]
+     },
+     {
+      "big": [
+       "If any answer is **'no'**,",
+       "there's **no trade**."
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "33-cut-winners-hold-losers",
