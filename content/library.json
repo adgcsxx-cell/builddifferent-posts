@@ -8648,6 +8648,333 @@
      }
     ]
    }
+  },
+  {
+   "id": "47-covered-call",
+   "pillar": "Options",
+   "label": "Lesson 47 · Options",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Option strategies",
+     "title": "A covered call pays you **3** now and caps your gain at **13**.",
+     "sub": "What selling a call against shares you own really changes."
+    },
+    {
+     "type": "chart",
+     "title": "Shares alone vs covered call",
+     "body": "Illustrative: own shares bought at 100. Sell the 110 call for 3 against them.",
+     "chart": {
+      "kind": "line",
+      "title": "Profit or loss per share at expiry",
+      "x": [
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126,
+       127,
+       128,
+       129,
+       130
+      ],
+      "series": [
+       {
+        "name": "Covered call",
+        "values": [
+         -17.0,
+         -16.0,
+         -15.0,
+         -14.0,
+         -13.0,
+         -12.0,
+         -11.0,
+         -10.0,
+         -9.0,
+         -8.0,
+         -7.0,
+         -6.0,
+         -5.0,
+         -4.0,
+         -3.0,
+         -2.0,
+         -1.0,
+         0.0,
+         1.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         6.0,
+         7.0,
+         8.0,
+         9.0,
+         10.0,
+         11.0,
+         12.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0,
+         13.0
+        ],
+        "focus": true
+       },
+       {
+        "name": "Shares alone",
+        "values": [
+         -20.0,
+         -19.0,
+         -18.0,
+         -17.0,
+         -16.0,
+         -15.0,
+         -14.0,
+         -13.0,
+         -12.0,
+         -11.0,
+         -10.0,
+         -9.0,
+         -8.0,
+         -7.0,
+         -6.0,
+         -5.0,
+         -4.0,
+         -3.0,
+         -2.0,
+         -1.0,
+         0.0,
+         1.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         6.0,
+         7.0,
+         8.0,
+         9.0,
+         10.0,
+         11.0,
+         12.0,
+         13.0,
+         14.0,
+         15.0,
+         16.0,
+         17.0,
+         18.0,
+         19.0,
+         20.0,
+         21.0,
+         22.0,
+         23.0,
+         24.0,
+         25.0,
+         26.0,
+         27.0,
+         28.0,
+         29.0,
+         30.0
+        ]
+       }
+      ],
+      "area": false,
+      "zero_line": true,
+      "y_format": "{:g}",
+      "y_ticks": [
+       -20,
+       -10,
+       0,
+       10,
+       20,
+       30
+      ],
+      "x_label": "Price at expiry",
+      "x_ticks": [
+       80,
+       90,
+       100,
+       110,
+       120,
+       130
+      ],
+      "end_dots": false,
+      "points": [
+       {
+        "series": 0,
+        "x": 122,
+        "label": "Capped at +13",
+        "dx": -120,
+        "dy": -22
+       },
+       {
+        "series": 0,
+        "x": 84,
+        "label": "Still −17 at 80",
+        "dx": 10,
+        "dy": 30
+       }
+      ]
+     },
+     "note": "Illustrative prices. Ignores costs, dividends and margin."
+    },
+    {
+     "type": "compare",
+     "title": "What the short call changes",
+     "cards": [
+      {
+       "name": "Shares alone",
+       "rows": [
+        [
+         "Cost",
+         "100"
+        ],
+        [
+         "Loss at 80",
+         "−20"
+        ],
+        [
+         "Gain at 130",
+         "+30"
+        ]
+       ],
+       "result": "100",
+       "result_label": "breakeven at expiry",
+       "pill": "Open upside",
+       "neutral": true
+      },
+      {
+       "name": "Covered call",
+       "rows": [
+        [
+         "Premium in",
+         "+3"
+        ],
+        [
+         "Loss at 80",
+         "−17"
+        ],
+        [
+         "Gain at 130",
+         "+13"
+        ]
+       ],
+       "result": "97",
+       "result_label": "breakeven at expiry",
+       "pill": "Capped upside",
+       "good": true
+      }
+     ],
+     "body": "Max gain = strike 110 − cost 100 + premium 3 = **13**. Above 110, the shares are called away."
+    },
+    {
+     "type": "text",
+     "title": "The cushion is thin",
+     "body": "- The premium only offsets the first **3** points of a fall.\n- At 80 the shares lose 20 and the covered call still loses **17**.\n- At 130 the shares gain 30, but the covered call stops at 13.",
+     "callout": "You keep almost all the downside and give up the big upside."
+    },
+    {
+     "type": "checklist",
+     "title": "Before selling a covered call",
+     "items": [
+      "Would you be fine selling the shares at the strike?",
+      "Is the premium worth the upside you give up?",
+      "Remember the premium barely cushions a big fall",
+      "Know what happens near expiry and on assignment",
+      "Count brokerage, taxes and other costs"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Selling a call against shares you own is often called \"extra income\". It is really a trade: cash now for a cap later.\n\nIllustrative example: you own shares bought at 100 and sell the 110 call for 3.\n\n• Breakeven at expiry drops from 100 to 97\n• Max gain is 13 (110 − 100 + 3). Above 110 the shares are called away\n• At 80 the shares alone lose 20; the covered call still loses 17\n• At 130 the shares alone gain 30; the covered call stops at 13\n\nSo the premium is a small cushion, not protection. You keep most of the downside and give up the big upside.\n\n(Illustrative numbers. Ignores costs, dividends and margin. Not a recommendation.)\n\nWould you be fine selling at the strike? That's the first question to ask.",
+   "hashtags": [
+    "#optionstrading",
+    "#coveredcall",
+    "#optionsstrategies",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Options",
+    "hook": "A covered call pays you **3** now and caps your gain at **13**.",
+    "chart_slide": 2,
+    "chart_kicker": "Payoff at expiry",
+    "scenes": [
+     {
+      "lines": [
+       "Own shares bought at 100",
+       "Sell the 110 call for **3**",
+       "Breakeven moves to **97**",
+       "At 80 you still lose **17**"
+      ]
+     },
+     {
+      "big": [
+       "Cash now, a cap later.",
+       "The premium is not **protection**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }

@@ -1,0 +1,18 @@
+Which system is better: one that wins 35% of the time, or one that wins 70%?
+
+Trend following: 35% wins averaging 3R, losses of 1R. Expectancy is +0.40R per trade.
+Mean reversion: 70% wins averaging 0.8R, losses of 1.2R. Expectancy is +0.20R per trade.
+
+On these assumed numbers, the low win rate system makes about twice as much per trade. The catch is the ride. In 100 trades, the 35% system has about a 96% chance of hitting 6 or more losses in a row. The 70% system: about 5%.
+
+Win rate alone tells you little. Pick the style whose losing streaks you can actually sit through, or you'll abandon it at the worst time.
+
+(Assumed numbers and probability math, not real results.)
+
+Which style suits you better?
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#tradingsystems #algotrading #tradingpsychology #tradingeducation #stockmarketindia
