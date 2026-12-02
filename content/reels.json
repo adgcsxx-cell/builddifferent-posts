@@ -196,5 +196,11 @@
   "date": "2026-12-01",
   "file": "reels/2026-12-01-37-rule-of-16.mp4",
   "result": "media id 18141962419727262"
+ },
+ {
+  "id": "32-pre-trade-checklist",
+  "date": "2026-12-02",
+  "file": "reels/2026-12-02-32-pre-trade-checklist.mp4",
+  "result": "media id 18163741039503243 (published on first 'still processing' retry)"
  }
 ]
