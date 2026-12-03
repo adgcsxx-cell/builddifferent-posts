@@ -6832,7 +6832,28 @@
     "#tradingdiscipline",
     "#tradingeducation",
     "#stockmarketindia"
-   ]
+   ],
+   "reel": {
+    "kicker": "Trading psychology",
+    "hook": "Cutting winners early and holding losers can turn an edge **negative**.",
+    "scenes": [
+     {
+      "kicker": "Same trades, 50% win rate",
+      "lines": [
+       "Plan: win ₹2,000, lose ₹1,000",
+       "Per trade: **+₹500**",
+       "Feelings: win ₹1,000, lose ₹1,500",
+       "Per trade: **−₹250**"
+      ]
+     },
+     {
+      "big": [
+       "Nothing changed except",
+       "**when you exit**."
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "34-real-returns",
