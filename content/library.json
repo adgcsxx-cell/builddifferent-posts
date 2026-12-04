@@ -7007,7 +7007,28 @@
     "#compounding",
     "#financialliteracy",
     "#tradingeducation"
-   ]
+   ],
+   "reel": {
+    "kicker": "Inflation",
+    "hook": "₹1 lakh growing to ₹3.87 lakh can buy only **₹1.21 lakh** of today's goods.",
+    "chart_slide": 3,
+    "scenes": [
+     {
+      "kicker": "7% return, 6% inflation",
+      "lines": [
+       "After 20 years: **₹3.87 lakh**",
+       "Real return: 1.07 ÷ 1.06 − 1",
+       "= **0.94%** a year, not 7%"
+      ]
+     },
+     {
+      "big": [
+       "Ask what your money will buy,",
+       "not how **big** the number is."
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "35-leverage-math",
