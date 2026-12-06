@@ -1,0 +1,17 @@
+Buying a call can feel expensive. A bull call spread is one way to pay less, if you accept a ceiling.
+
+Illustrative example: buy the 100 call for 5. Breakeven at expiry is 105, upside is open, and the most you can lose is 5.
+
+Now also sell the 110 call for 2. Your net cost drops to 3, breakeven moves to 103, and the most you can lose is 3. The trade-off: profit is capped at 7 (the 10-point strike gap minus the 3 you paid). Above 110, the spread stops gaining.
+
+Neither shape is better. It depends on how big a move you expect and how much you want to pay for it.
+
+(Illustrative numbers. Ignores costs and margin. Not a recommendation.)
+
+Have you used spreads before?
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#optionstrading #optionsstrategies #bullcallspread #tradingeducation #stockmarketindia

@@ -8010,17 +8010,17 @@
       "points": [
        {
         "series": 0,
-        "x": 118,
+        "x": 116,
         "label": "Capped at +7",
-        "dx": -90,
-        "dy": 26
+        "dx": 16,
+        "dy": 24
        },
        {
         "series": 0,
-        "x": 89,
+        "x": 88,
         "label": "Max loss −3",
-        "dx": 10,
-        "dy": -14
+        "dx": 30,
+        "dy": -19
        }
       ]
      },
@@ -9013,6 +9013,261 @@
       "big": [
        "Cash now, a cap later.",
        "The premium is not **protection**."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "48-due-a-win",
+   "pillar": "Psychology",
+   "label": "Lesson 48 · Psychology",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Trading psychology",
+     "title": "After **5 losses** in a row, the next trade is still a **50/50**.",
+     "sub": "'I'm due a win' feels like logic. With independent trades, it isn't."
+    },
+    {
+     "type": "text",
+     "title": "The 'due a win' trap",
+     "body": "Take a system that wins **50%** of the time, with trades that don't depend on each other.\nAfter 5 losses it feels like a win must be close. So the size goes up to win it all back at once.\nBut the next trade doesn't know about the last five. Its odds are the same as always.",
+     "callout": "A losing streak doesn't load the dice in your favour."
+    },
+    {
+     "type": "stat",
+     "kicker": "1 million simulated 50/50 trades",
+     "value": "50.1%",
+     "label": "win rate of the trades that came right after 5 or more losses in a row.",
+     "body": "That's 31,527 trades taken straight after a long losing run. Being 'due' changed nothing."
+    },
+    {
+     "type": "chart",
+     "title": "Doubling up to win it back",
+     "body": "₹1,00,000 account, starting at 1% risk. One line keeps 1% of the account per trade, the other doubles the risk after each loss.",
+     "chart": {
+      "kind": "line",
+      "title": "Account value (% of start)",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "series": [
+       {
+        "name": "Double after each loss",
+        "values": [
+         100,
+         99,
+         97,
+         93,
+         85,
+         69,
+         37
+        ],
+        "focus": true,
+        "end_label": "37%"
+       },
+       {
+        "name": "Fixed 1% risk",
+        "values": [
+         100,
+         99,
+         98.01,
+         97.03,
+         96.06,
+         95.1,
+         94.15
+        ],
+        "end_label": "94%"
+       }
+      ],
+      "y_format": "{:.0f}%",
+      "x_label": "Losses in a row",
+      "x_ticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "points": [
+       {
+        "series": 0,
+        "x": 5,
+        "label": "69% after 5",
+        "dx": -190,
+        "dy": 10
+       }
+      ]
+     },
+     "note": "Math: hypothetical account and fixed loss sizes, not market data or results."
+    },
+    {
+     "type": "stat",
+     "kicker": "50% win rate, 100 trades",
+     "value": "81%",
+     "label": "chance of at least one run of 5 or more losses in a row.",
+     "body": "With doubling, that run costs **31%** of the account (1 + 2 + 4 + 8 + 16). With a fixed 1%, about **4.9%**."
+    },
+    {
+     "type": "checklist",
+     "title": "When a losing streak hits",
+     "items": [
+      "Each trade's odds are the same as before the streak",
+      "Size comes from your rules, never from the last result",
+      "Never raise risk to win back a loss",
+      "Set a daily or weekly loss limit in advance",
+      "Review the streak in your journal once you're calm"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "\"I've lost 5 in a row, so the next one has to win.\" It feels like logic. It's the gambler's fallacy.\n\nIn a simulation of 1 million trades that each win 50% of the time, the trades taken right after 5 or more losses in a row won 50.1% of the time. No better than any other trade.\n\nThe danger is what the feeling makes us do: raise the size to win it all back. Start at 1% risk and double after each loss, and 5 losses cost 1 + 2 + 4 + 8 + 16 = 31% of the account. With a fixed 1% risk, the same streak costs about 4.9%.\n\nAnd that streak is not rare. At a 50% win rate, the chance of at least one run of 5+ losses in 100 trades is about 81%.\n\n(Math and simulation with hypothetical trades, not market data or results.)\n\nDoes your size change after a losing streak? Save this for the next one.",
+   "hashtags": [
+    "#tradingpsychology",
+    "#riskmanagement",
+    "#tradingdiscipline",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Trading psychology",
+    "hook": "After **5 losses** in a row, the next trade is still a **50/50**.",
+    "chart_slide": 4,
+    "chart_kicker": "Doubling up vs fixed 1% risk",
+    "scenes": [
+     {
+      "lines": [
+       "Start at 1% risk",
+       "Double it after every loss",
+       "5 losses: **31%** of the account",
+       "Fixed 1% risk: about **4.9%**"
+      ]
+     },
+     {
+      "big": [
+       "The next trade has no memory.",
+       "Keep your **size** that way too."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "49-pe-compression",
+   "pillar": "Fundamentals",
+   "label": "Lesson 49 · Fundamentals",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Fundamentals",
+     "title": "Profits grew **61%**. The share price rose just **7%**.",
+     "sub": "Same company, same earnings. What changed was the price paid for them."
+    },
+    {
+     "type": "formula",
+     "title": "Two things set a share price",
+     "formula": "Price = EPS × P/E\n₹750 = ₹25 × 30",
+     "body": "**EPS** is the company's profit per share for a year. **P/E** is how many rupees the market pays for each rupee of that yearly profit.\nThe price can move because profit changes, because the P/E changes, or both."
+    },
+    {
+     "type": "text",
+     "title": "A hypothetical company",
+     "body": "- Today: EPS ₹25, P/E 30, so the price is ₹750.\n- Profit grows 10% a year for 5 years.\n- EPS after 5 years: about **₹40.26**, up 61%.\n- Now the price depends on the P/E the market pays then.",
+     "callout": "The business result is fixed. Only the P/E changes."
+    },
+    {
+     "type": "chart",
+     "title": "Same profit growth, different P/E",
+     "body": "Price change over 5 years when EPS grows from ₹25 to ₹40.26, depending on the P/E at the end. It started at 30.",
+     "chart": {
+      "kind": "bar",
+      "title": "Price change after 5 years",
+      "categories": [
+       "P/E 20",
+       "P/E 25",
+       "P/E 30",
+       "P/E 40"
+      ],
+      "values": [
+       7.4,
+       34.2,
+       61.1,
+       114.7
+      ],
+      "value_format": "{:.0f}%",
+      "highlight": [
+       0
+      ],
+      "x_label": "P/E at the end",
+      "label_all": true
+     },
+     "note": "Math: hypothetical company and numbers, not real prices or a forecast."
+    },
+    {
+     "type": "stat",
+     "kicker": "P/E falls from 30 to 20",
+     "value": "+7%",
+     "label": "price change over 5 years, while profit per share grew 61%.",
+     "body": "₹750 became about ₹805. The falling P/E ate most of the profit growth."
+    },
+    {
+     "type": "text",
+     "title": "Why P/E moves",
+     "body": "- Growth expectations: a high P/E assumes strong growth ahead.\n- Interest rates: when safer returns rise, the market tends to pay less for future profit.\n- Mood: optimism and fear stretch and squeeze P/E for years at a time.",
+     "callout": "A great business and a cheap price are two different things."
+    },
+    {
+     "type": "checklist",
+     "title": "Reading a P/E",
+     "items": [
+      "P/E = share price ÷ last 12 months' EPS",
+      "Compare with the company's own history and its peers",
+      "A high P/E already assumes growth is coming",
+      "EPS can fall too, and then a 'low' P/E isn't low",
+      "P/E says nothing about debt or the quality of profits"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A company can grow its profits strongly and its share price can still go nowhere. The reason is the P/E.\n\nPrice = EPS × P/E. EPS is profit per share. P/E is what the market pays for each rupee of that profit.\n\nA hypothetical company: EPS ₹25, P/E 30, price ₹750. Profit grows 10% a year for 5 years, so EPS becomes about ₹40.26 (+61%).\n\nWhere the price ends up depends on the P/E then:\n• P/E 40 → about ₹1,611 (+115%)\n• P/E 30 → about ₹1,208 (+61%)\n• P/E 20 → about ₹805 (+7%)\n\nSame business result. The price paid for the profit changed.\n\n(Math with a made-up company, not real prices, a forecast or a view on any stock.)\n\nDid you know P/E could move this much on its own? Save this one.",
+   "hashtags": [
+    "#stockmarketbasics",
+    "#valuation",
+    "#fundamentalanalysis",
+    "#investingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Fundamentals",
+    "hook": "Profits grew **61%**. The share price rose just **7%**.",
+    "chart_slide": 4,
+    "chart_kicker": "Price change after 5 years",
+    "scenes": [
+     {
+      "lines": [
+       "Price = EPS × P/E",
+       "EPS: ₹25 to about ₹40.26",
+       "P/E falls from 30 to 20",
+       "Price: ₹750 to about **₹805**"
+      ]
+     },
+     {
+      "big": [
+       "Profit is only half the story.",
+       "The **price** you pay matters too."
       ]
      }
     ]
