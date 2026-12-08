@@ -7420,7 +7420,32 @@
     "#tradingdiscipline",
     "#tradingeducation",
     "#stockmarketindia"
-   ]
+   ],
+   "reel": {
+    "kicker": "Streaks · Part 1",
+    "hook": "A trader with **zero** edge gets 5 wins in a row **81%** of the time.",
+    "chart_slide": 2,
+    "chart_kicker": "100 trades, 50% win rate",
+    "scenes": [
+     {
+      "kicker": "Chance of a winning streak",
+      "lines": [
+       "5 in a row: **81%**",
+       "6 in a row: **55%**",
+       "8 in a row: **17%**"
+      ]
+     },
+     {
+      "big": [
+       "A streak isn't proof of skill.",
+       "Keep your **risk** the same."
+      ]
+     }
+    ],
+    "part": 1,
+    "next": "48-due-a-win",
+    "next_title": "Why you're never 'due' a win"
+   }
   },
   {
    "id": "39-rule-of-72",
@@ -9141,7 +9166,7 @@
     "#stockmarketindia"
    ],
    "reel": {
-    "kicker": "Trading psychology",
+    "kicker": "Trading psychology · Part 2",
     "hook": "After **5 losses** in a row, the next trade is still a **50/50**.",
     "chart_slide": 4,
     "chart_kicker": "Doubling up vs fixed 1% risk",
@@ -9160,7 +9185,9 @@
        "Keep your **size** that way too."
       ]
      }
-    ]
+    ],
+    "part": 2,
+    "prev": "38-winning-streaks"
    }
   },
   {
