@@ -9299,6 +9299,270 @@
      }
     ]
    }
+  },
+  {
+   "id": "50-gap-risk",
+   "pillar": "Risk",
+   "label": "Lesson 50 · Risk",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Risk",
+     "title": "Your stop was **2%** away. You lost **3×** what you planned.",
+     "sub": "A stop caps the loss you plan for, not always the loss you get."
+    },
+    {
+     "type": "text",
+     "title": "The plan",
+     "body": "- Capital ₹10,00,000. Risk 1% per trade = **₹10,000**.\n- Entry ₹500, stop ₹490: ₹10 of risk per share.\n- Size: ₹10,000 ÷ ₹10 = **1,000 shares**.\n- Then bad news comes out after the close.",
+     "callout": "Everything here is a made-up example."
+    },
+    {
+     "type": "chart",
+     "title": "The opening price decides the loss",
+     "body": "Loss on the 1,000 shares if the stock opens at each price the next morning and the stop fills there.",
+     "chart": {
+      "kind": "bar",
+      "title": "Loss, % of capital",
+      "categories": [
+       "₹490",
+       "₹485",
+       "₹480",
+       "₹470",
+       "₹460"
+      ],
+      "values": [
+       1.0,
+       1.5,
+       2.0,
+       3.0,
+       4.0
+      ],
+      "value_format": "{:.1f}%",
+      "highlight": [
+       3
+      ],
+      "x_label": "Next day's opening price",
+      "label_all": true
+     },
+     "note": "Math: hypothetical trade and prices, not market data or results."
+    },
+    {
+     "type": "stat",
+     "kicker": "It opens at ₹470",
+     "value": "3%",
+     "label": "of capital lost, on a trade planned to risk 1%.",
+     "body": "The stop becomes a market order at ₹470: ₹30 a share × 1,000 shares = ₹30,000."
+    },
+    {
+     "type": "text",
+     "title": "When prices gap",
+     "body": "- Company results and announcements\n- Policy, rate or budget news\n- Big moves in global markets overnight or over a weekend\n- Thinly traded stocks, where a few orders move the price a lot",
+     "callout": "A stop-loss order can't fill at a price the market skips."
+    },
+    {
+     "type": "formula",
+     "title": "Size for the gap, not just the stop",
+     "formula": "Shares = Risk ÷ worst-case loss per share\n₹10,000 ÷ ₹30 = 333 shares",
+     "body": "Holding through results or other big news? Size as if the price could open at your worst-case level.\nHere, planning for a possible open at ₹470 keeps even that loss to about **₹9,990**, near 1%."
+    },
+    {
+     "type": "checklist",
+     "title": "Before holding overnight",
+     "items": [
+      "Is there a result or big event before the next open?",
+      "What would a bad gap cost at this size?",
+      "Is that loss inside my per-trade limit?",
+      "If not, cut the size or don't hold",
+      "Log any loss bigger than planned"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "You set a stop 2% below your entry and sized the trade to risk 1% of your capital. Then you lose 3%. How?\n\nA gap. A hypothetical example: ₹10,00,000 capital, 1% risk = ₹10,000. Entry ₹500, stop ₹490, so 1,000 shares.\n\nBad news comes out after the close and the stock opens at ₹470. The stop can only fill at the first available price: ₹30 a share × 1,000 shares = ₹30,000, or 3% of capital.\n\nOne way to plan for it: when holding through results or big news, size for the worst-case open, not just the stop. ₹10,000 ÷ ₹30 = 333 shares keeps even that loss near 1%.\n\n(Math with a made-up trade, not market data, results or a view on any stock.)\n\nHave you ever had a stop skipped by a gap? Save this for your next overnight hold.",
+   "hashtags": [
+    "#riskmanagement",
+    "#stoploss",
+    "#positionsizing",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Gap risk · Part 1",
+    "hook": "Your stop was **2%** away. You lost **3×** what you planned.",
+    "chart_slide": 3,
+    "chart_kicker": "Loss if it opens at...",
+    "scenes": [
+     {
+      "lines": [
+       "Plan: risk 1% = ₹10,000",
+       "Entry ₹500, stop ₹490",
+       "Opens at ₹470: lost **₹30,000**"
+      ]
+     },
+     {
+      "big": [
+       "A stop caps the loss you plan.",
+       "A **gap** can skip right past it."
+      ]
+     }
+    ],
+    "part": 1,
+    "next": "51-r-multiples",
+    "next_title": "How one gap hides in your results"
+   }
+  },
+  {
+   "id": "51-r-multiples",
+   "pillar": "Systems",
+   "label": "Lesson 51 · Systems",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Systems",
+     "title": "One gap trade erased **80%** of what 10 trades made.",
+     "sub": "Measure every trade in R and problems like this stand out."
+    },
+    {
+     "type": "formula",
+     "title": "What is R?",
+     "formula": "R = your planned risk on a trade\nResult in R = P&L ÷ R",
+     "body": "Risk ₹10,000 and make ₹20,000: that's **+2R**. Lose ₹10,000 at your stop: **−1R**.\nR puts trades of any size on the same scale."
+    },
+    {
+     "type": "text",
+     "title": "10 hypothetical trades",
+     "body": "- Results in R: +2, −1, −1, +3, −1, +1.5, −1, **−3**, +2, −1\n- Trade 8 gapped past its stop: −3R instead of −1R\n- Total: **+0.5R**. If that stop had held: +2.5R",
+     "callout": "One trade cost 2R more than planned."
+    },
+    {
+     "type": "chart",
+     "title": "Running total, in R",
+     "body": "Cumulative result after each trade, with the gap and if the stop had held.",
+     "chart": {
+      "kind": "line",
+      "title": "Cumulative result (R)",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "series": [
+       {
+        "name": "With the gap",
+        "values": [
+         0,
+         2,
+         1,
+         0,
+         3,
+         2,
+         3.5,
+         2.5,
+         -0.5,
+         1.5,
+         0.5
+        ],
+        "focus": true,
+        "end_label": "+0.5R"
+       },
+       {
+        "name": "If the stop held",
+        "values": [
+         0,
+         2,
+         1,
+         0,
+         3,
+         2,
+         3.5,
+         2.5,
+         1.5,
+         3.5,
+         2.5
+        ],
+        "end_label": "+2.5R"
+       }
+      ],
+      "y_format": "{:.0f}R",
+      "x_label": "Trade number",
+      "zero_line": true,
+      "end_dots": true,
+      "points": [
+       {
+        "series": 0,
+        "x": 8,
+        "label": "Gap: −3R",
+        "dx": -170,
+        "dy": -10
+       }
+      ]
+     },
+     "note": "Math: hypothetical trades, not market data or results."
+    },
+    {
+     "type": "stat",
+     "kicker": "Average result per trade",
+     "value": "+0.05R",
+     "label": "with the gap. If the stop had held: +0.25R.",
+     "body": "Win rate 40%, average win 2.125R. One −3R loss cut the average per trade by 80%."
+    },
+    {
+     "type": "checklist",
+     "title": "Keep your journal in R",
+     "items": [
+      "Write the planned R before every trade",
+      "Record each result as P&L ÷ R",
+      "Flag every loss bigger than −1R",
+      "Ask why: gap, slippage, or a moved stop?",
+      "Judge the average R over many trades, not a few"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Your journal says ₹ won and ₹ lost. That hides the most useful thing: how each result compares with what you planned to risk.\n\nThat's R. R is your planned risk on a trade. Result in R = P&L ÷ R. Risk ₹10,000 and make ₹20,000: +2R. Lose ₹10,000 at the stop: −1R.\n\n10 hypothetical trades: +2, −1, −1, +3, −1, +1.5, −1, −3, +2, −1. Total +0.5R. Trade 8 gapped past its stop and lost 3R instead of 1R. If that stop had held, the total would be +2.5R. One trade erased 80% of the gains.\n\nAverage per trade: +0.05R with the gap, +0.25R without it.\n\nIn rupees, that gap is just another loss. In R, a −3R stands out right away.\n\n(Math with made-up trades, not market data or results.)\n\nDo you log your trades in R? Save this and try it on your last 10.",
+   "hashtags": [
+    "#tradingjournal",
+    "#systematictrading",
+    "#riskmanagement",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Gap risk · Part 2",
+    "hook": "One gap trade erased **80%** of what 10 trades made.",
+    "chart_slide": 4,
+    "chart_kicker": "10 trades, running total in R",
+    "scenes": [
+     {
+      "lines": [
+       "Planned loss: −1R",
+       "Gap loss: **−3R**",
+       "Total: +2.5R became **+0.5R**"
+      ]
+     },
+     {
+      "big": [
+       "Log every result in **R**.",
+       "Any loss past −1R is a warning."
+      ]
+     }
+    ],
+    "part": 2,
+    "prev": "50-gap-risk"
+   }
   }
  ]
 }
