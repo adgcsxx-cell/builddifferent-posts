@@ -1,0 +1,17 @@
+Averaging down feels like getting a discount. Often it's just a bigger bet on an idea that's already failing.
+
+A hypothetical example on a ₹1,00,000 account: buy 50 shares at ₹200 with a stop at ₹180. Planned risk: ₹1,000, or 1%.
+
+Instead of taking the stop, buy 50 more at ₹180 and 100 more at ₹160. Now it's 200 shares at an average of ₹175, with ₹35,000 tied up. At ₹140 the open loss is ₹7,000 (7%), and the price needs +25% just to get back to the average.
+
+The stop was the plan. Averaging down quietly cancelled it, because taking a loss means admitting you were wrong.
+
+(Hypothetical numbers, not real prices or results.)
+
+Have you ever averaged down to avoid taking a stop?
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#tradingpsychology #riskmanagement #tradingdiscipline #tradingeducation #stockmarketindia
