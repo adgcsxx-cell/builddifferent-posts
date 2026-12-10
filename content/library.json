@@ -7523,7 +7523,31 @@
     "#financialliteracy",
     "#personalfinance",
     "#tradingeducation"
-   ]
+   ],
+   "reel": {
+    "kicker": "Compounding · Part 1",
+    "hook": "At **6%** inflation, prices double in about **12 years**.",
+    "chart_slide": 3,
+    "chart_kicker": "Exact years to double",
+    "scenes": [
+     {
+      "lines": [
+       "Years to double = 72 ÷ rate",
+       "At 6%: 72 ÷ 6 = **12 years**",
+       "Exact answer: **11.9 years**"
+      ]
+     },
+     {
+      "big": [
+       "₹1 lakh today buys only",
+       "about **₹49,697** of goods in 12 years."
+      ]
+     }
+    ],
+    "part": 1,
+    "next": "44-fee-drag",
+    "next_title": "What a 1% yearly fee costs you"
+   }
   },
   {
    "id": "40-correlated-positions",
@@ -8450,7 +8474,7 @@
     "#tradingeducation"
    ],
    "reel": {
-    "kicker": "Money math",
+    "kicker": "Money math · Part 2",
     "hook": "A **1%** yearly fee can take about **20%** of your money over 25 years.",
     "chart_slide": 2,
     "chart_kicker": "₹1 lakh over 25 years",
@@ -8468,7 +8492,9 @@
        "Check the **rupee** cost, not the %."
       ]
      }
-    ]
+    ],
+    "part": 2,
+    "prev": "39-rule-of-72"
    }
   },
   {
