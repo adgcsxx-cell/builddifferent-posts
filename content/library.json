@@ -9589,6 +9589,311 @@
     "part": 2,
     "prev": "50-gap-risk"
    }
+  },
+  {
+   "id": "52-long-straddle",
+   "pillar": "Options",
+   "label": "Lesson 52 · Options",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Option strategies",
+     "title": "A straddle costs **8** and needs a move of more than **8%** to profit.",
+     "sub": "Buying a call and a put at the same strike, held to expiry."
+    },
+    {
+     "type": "chart",
+     "title": "Straddle payoff at expiry",
+     "body": "Illustrative: underlying at 100. Buy the 100 call for 4 and the 100 put for 4.",
+     "chart": {
+      "kind": "line",
+      "title": "Profit or loss at expiry",
+      "x": [
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120
+      ],
+      "series": [
+       {
+        "name": "Long straddle",
+        "values": [
+         12.0,
+         11.0,
+         10.0,
+         9.0,
+         8.0,
+         7.0,
+         6.0,
+         5.0,
+         4.0,
+         3.0,
+         2.0,
+         1.0,
+         0.0,
+         -1.0,
+         -2.0,
+         -3.0,
+         -4.0,
+         -5.0,
+         -6.0,
+         -7.0,
+         -8.0,
+         -7.0,
+         -6.0,
+         -5.0,
+         -4.0,
+         -3.0,
+         -2.0,
+         -1.0,
+         0.0,
+         1.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         6.0,
+         7.0,
+         8.0,
+         9.0,
+         10.0,
+         11.0,
+         12.0
+        ],
+        "focus": true
+       }
+      ],
+      "area": false,
+      "zero_line": true,
+      "y_format": "{:g}",
+      "y_ticks": [
+       -8,
+       -4,
+       0,
+       4,
+       8,
+       12
+      ],
+      "x_label": "Price at expiry",
+      "x_ticks": [
+       80,
+       90,
+       100,
+       110,
+       120
+      ],
+      "end_dots": false,
+      "points": [
+       {
+        "series": 0,
+        "x": 100,
+        "label": "−8 at 100",
+        "dx": -70,
+        "dy": -70
+       },
+       {
+        "series": 0,
+        "x": 92,
+        "label": "92",
+        "dx": -64,
+        "dy": 36
+       },
+       {
+        "series": 0,
+        "x": 108,
+        "label": "108",
+        "dx": 26,
+        "dy": 36
+       }
+      ]
+     },
+     "note": "Illustrative prices. Ignores costs, taxes and margin."
+    },
+    {
+     "type": "text",
+     "title": "Where it wins and loses",
+     "body": "- Total cost: 4 + 4 = **8**. That's the most you can lose.\n- Breakevens at expiry: 100 − 8 = **92** and 100 + 8 = **108**.\n- At 100 both options expire worthless: **−8**.\n- At 120 or at 80: **+12**.",
+     "callout": "Direction doesn't matter. The size of the move does."
+    },
+    {
+     "type": "checklist",
+     "title": "Before buying a straddle",
+     "items": [
+      "Is a move bigger than the total cost likely before expiry?",
+      "Is the expected move already priced in?",
+      "Implied volatility often drops after big events",
+      "Time decay eats both options every day",
+      "Count brokerage, taxes and other costs"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "\"Big news is coming, so buy both a call and a put and you can't lose.\" You can. The straddle only pays if the move is big enough.\n\nIllustrative example: the underlying is at 100. Buy the 100 call for 4 and the 100 put for 4.\n\n• Total cost: 8, and that's the most you can lose\n• Breakevens at expiry: 92 and 108, a move of more than 8% either way\n• Stuck at 100: both expire worthless, −8\n• At 120 or 80: +12\n\nAnd the price you pay usually already includes the move the market expects. After the event, implied volatility often drops, which can hurt both legs at once.\n\n(Illustrative numbers. Ignores costs, taxes and margin. Not a recommendation.)\n\nHave you ever been right on the move and still lost on an option? Save this.",
+   "hashtags": [
+    "#optionstrading",
+    "#straddle",
+    "#optionsstrategies",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Options",
+    "hook": "A straddle needs a move of more than **8%** to profit.",
+    "chart_slide": 2,
+    "chart_kicker": "Payoff at expiry",
+    "scenes": [
+     {
+      "lines": [
+       "Buy the 100 call for 4",
+       "Buy the 100 put for 4",
+       "Breakevens: **92** and **108**",
+       "Stuck at 100: lose all **8**"
+      ]
+     },
+     {
+      "big": [
+       "Direction doesn't matter.",
+       "The **size** of the move does."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "53-checking-too-often",
+   "pillar": "Psychology",
+   "label": "Lesson 53 · Psychology",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Psychology",
+     "title": "Check daily and you'll see a loss on **48%** of days.",
+     "sub": "Even in a hypothetical portfolio built to drift upward."
+    },
+    {
+     "type": "chart",
+     "title": "How often you see red",
+     "body": "A simple model: assumed drift of 12% a year, volatility of 18% a year.",
+     "chart": {
+      "kind": "bar",
+      "title": "Chance a period ends down",
+      "categories": [
+       "Daily",
+       "Weekly",
+       "Monthly",
+       "Quarterly",
+       "Yearly"
+      ],
+      "values": [
+       48.3,
+       46.3,
+       42.4,
+       36.9,
+       25.2
+      ],
+      "value_format": "{:.0f}%",
+      "highlight": [
+       0
+      ],
+      "x_label": "How often you check",
+      "label_all": true
+     },
+     "note": "Math: normal returns with assumed numbers. Not market data or a forecast."
+    },
+    {
+     "type": "text",
+     "title": "Why it happens",
+     "body": "Over one day the drift is tiny and the noise is large. Over a year the drift has time to add up.\n- One day: drift about **0.05%**, typical swing about **1.1%**\n- One year: drift **12%**, typical swing **18%**",
+     "callout": "Same portfolio. Only the viewing window changed."
+    },
+    {
+     "type": "text",
+     "title": "What it does to you",
+     "body": "Most people feel a loss more strongly than an equal gain. Check daily and you feel that sting almost every other day.\n- You start tinkering with a plan that hasn't had time to work\n- You quit a sound process after a normal bad week",
+     "callout": "More looking means more pain, not more information."
+    },
+    {
+     "type": "checklist",
+     "title": "Check with a purpose",
+     "items": [
+      "Decide in advance how often you'll review",
+      "Judge a system over its planned horizon",
+      "Check positions for risk, not for reassurance",
+      "Turn off P&L alerts that need no action"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Check your P&L every day and you'll see red on almost half the days, even if the plan is working.\n\nA simple model with assumed numbers: a portfolio that drifts up 12% a year with 18% yearly volatility.\n\n• Checked daily: a loss on about 48% of days\n• Weekly: 46%\n• Monthly: 42%\n• Quarterly: 37%\n• Yearly: 25%\n\nOver one day the drift is tiny (about 0.05%) and the swings are large (about 1.1%). Over a year the drift has time to add up.\n\nMost people feel a loss more strongly than an equal gain. Look too often and you feel that sting almost every other day, which pushes you to tinker with, or quit, a plan that hasn't had time to work.\n\n(Math with assumed numbers, not market data, a forecast or a promise of returns.)\n\nHow often do you check your positions? Save this for the next red day.",
+   "hashtags": [
+    "#tradingpsychology",
+    "#tradingdiscipline",
+    "#investorbehaviour",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Psychology",
+    "hook": "Check daily and you'll see a loss on **48%** of days.",
+    "chart_slide": 2,
+    "chart_kicker": "How often you see red",
+    "scenes": [
+     {
+      "lines": [
+       "Daily: red **48%** of the time",
+       "Monthly: red **42%**",
+       "Yearly: red **25%**"
+      ]
+     },
+     {
+      "big": [
+       "The noise doesn't change.",
+       "How often you **look** does."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
