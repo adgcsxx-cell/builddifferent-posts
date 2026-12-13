@@ -1,0 +1,19 @@
+A 1% yearly fee sounds small. Over 25 years it isn't.
+
+A hypothetical example: ₹1,00,000 growing at an assumed 10% a year becomes about ₹10,83,471 in 25 years. Take a 1% fee every year and it grows at about 9% instead, ending near ₹8,62,308.
+
+The gap is about ₹2,21,163. That's roughly 20% of the final value, from a fee that looked like 1%.
+
+Why? The fee is charged on the whole balance every year, and the money paid out stops compounding for you.
+
+At 0.5% the bite is about 11%. At 2% it's about 37%.
+
+(Assumed rates for the math, not a forecast or a recommendation of any product.)
+
+Do you know the total yearly cost of what you hold? Save this for later.
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#compounding #personalfinance #financialliteracy #investingbasics #tradingeducation
