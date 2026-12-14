@@ -9894,6 +9894,311 @@
      }
     ]
    }
+  },
+  {
+   "id": "54-share-price-vs-market-cap",
+   "pillar": "Fundamentals",
+   "label": "Lesson 54 · Fundamentals",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Fundamentals",
+     "title": "A **₹100** share isn't cheaper than a **₹5,000** share.",
+     "sub": "Price per share says nothing about value on its own."
+    },
+    {
+     "type": "formula",
+     "title": "What the whole company costs",
+     "formula": "Market cap =\nshare price × number of shares",
+     "body": "The share price is just one slice. To compare companies, look at the whole pie."
+    },
+    {
+     "type": "chart",
+     "title": "Two prices, one value",
+     "body": "A: 50 crore shares. B: 1 crore shares, then 10 crore after a 1:10 split.",
+     "chart": {
+      "kind": "bar",
+      "title": "Market cap (₹ crore)",
+      "categories": [
+       "A at ₹100",
+       "B at ₹5,000",
+       "B split, ₹500"
+      ],
+      "values": [
+       5000,
+       5000,
+       5000
+      ],
+      "value_format": "{:,.0f}",
+      "highlight": [
+       0
+      ],
+      "label_all": true,
+      "x_label": "Share price"
+     },
+     "note": "Hypothetical companies with made-up numbers. Not market data."
+    },
+    {
+     "type": "compare",
+     "title": "Same profit, same P/E",
+     "cards": [
+      {
+       "name": "Company A",
+       "rows": [
+        [
+         "Share price",
+         "₹100"
+        ],
+        [
+         "Shares",
+         "50 crore"
+        ],
+        [
+         "Profit",
+         "₹250 crore"
+        ],
+        [
+         "Profit per share",
+         "₹5"
+        ]
+       ],
+       "result": "20",
+       "result_label": "P/E",
+       "pill": "Same value",
+       "neutral": true
+      },
+      {
+       "name": "Company B",
+       "rows": [
+        [
+         "Share price",
+         "₹5,000"
+        ],
+        [
+         "Shares",
+         "1 crore"
+        ],
+        [
+         "Profit",
+         "₹250 crore"
+        ],
+        [
+         "Profit per share",
+         "₹250"
+        ]
+       ],
+       "result": "20",
+       "result_label": "P/E",
+       "pill": "Same value",
+       "neutral": true
+      }
+     ],
+     "body": "Both companies earn ₹250 crore and cost ₹5,000 crore in total. Neither is cheaper."
+    },
+    {
+     "type": "text",
+     "title": "Splits change the slice, not the pie",
+     "body": "In a 1:10 split, each ₹5,000 share becomes ten ₹500 shares.\n- Shares: 1 crore becomes **10 crore**\n- Profit per share: ₹250 becomes **₹25**\n- P/E stays **20**, market cap stays **₹5,000 crore**",
+     "callout": "A lower price after a split is not a discount."
+    },
+    {
+     "type": "checklist",
+     "title": "Compare value, not price tags",
+     "items": [
+      "Look at market cap, not share price",
+      "Compare P/E or other ratios, not rupees per share",
+      "Treat a split as a change of units",
+      "Remember: a cheap price is not a cheap company"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A ₹100 share is not cheaper than a ₹5,000 share. The share price on its own tells you almost nothing about value.\n\nWhat a company costs is its market cap: share price × number of shares.\n\nHypothetical example:\n• Company A: ₹100 × 50 crore shares = ₹5,000 crore\n• Company B: ₹5,000 × 1 crore shares = ₹5,000 crore\n\nIf both earn ₹250 crore, A earns ₹5 per share and B earns ₹250 per share. Both have a P/E of 20. Same price for the same profit.\n\nA 1:10 split turns B into ₹500 × 10 crore shares. Profit per share becomes ₹25, P/E stays 20, market cap stays ₹5,000 crore. The slices got smaller; the pie did not change.\n\n(Made-up numbers for illustration. Not market data or a recommendation.)\n\nHave you ever picked a stock because the price looked low?",
+   "hashtags": [
+    "#stockmarketbasics",
+    "#marketcap",
+    "#investingbasics",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Market basics",
+    "hook": "A **₹100** share isn't cheaper than a **₹5,000** share.",
+    "chart_slide": 3,
+    "chart_kicker": "Two prices, one value",
+    "scenes": [
+     {
+      "lines": [
+       "A: ₹100 × 50 cr = **₹5,000 cr**",
+       "B: ₹5,000 × 1 cr = **₹5,000 cr**",
+       "Same profit: both P/E **20**"
+      ]
+     },
+     {
+      "big": [
+       "Price is the slice.",
+       "Market cap is the **pie**."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "55-daily-loss-limit",
+   "pillar": "Risk",
+   "label": "Lesson 55 · Risk",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Risk",
+     "title": "A **3-loss** daily limit caps a bad day near **3%**, not **9.6%**.",
+     "sub": "Risking 1% per trade, on a day when nothing works."
+    },
+    {
+     "type": "chart",
+     "title": "The worst day, with and without a limit",
+     "body": "Risk 1% of the account per trade. Each line shows the loss for the day after that many losing trades.",
+     "chart": {
+      "kind": "line",
+      "title": "Loss on the day (%)",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "series": [
+       {
+        "name": "No daily limit",
+        "values": [
+         0.0,
+         1.0,
+         1.99,
+         2.97,
+         3.94,
+         4.9,
+         5.85,
+         6.79,
+         7.73,
+         8.65,
+         9.56
+        ],
+        "end_label": "9.6%"
+       },
+       {
+        "name": "Stop after 3 losses",
+        "values": [
+         0.0,
+         1.0,
+         1.99,
+         2.97,
+         2.97,
+         2.97,
+         2.97,
+         2.97,
+         2.97,
+         2.97,
+         2.97
+        ],
+        "focus": true,
+        "end_label": "3.0%"
+       }
+      ],
+      "y_format": "{:.0f}%",
+      "y_ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "x_label": "Losing trades in one day",
+      "x_ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ],
+      "area": false,
+      "vlines": [
+       {
+        "x": 3,
+        "label": "Limit hit",
+        "side": "right"
+       }
+      ]
+     },
+     "note": "Math: loss = 1 − 0.99 ^ losses. Not market data."
+    },
+    {
+     "type": "text",
+     "title": "Why bad days run long",
+     "body": "Losses rarely come one at a time. On a bad day you are tired, frustrated and tempted to win it back.\n- After 3 losses: down **2.97%**\n- After 10 losses: down **9.56%**",
+     "callout": "The rule decides before the emotion does."
+    },
+    {
+     "type": "stat",
+     "kicker": "What the limit protects",
+     "value": "6.6%",
+     "label": "of the account kept on a 10-loss day",
+     "body": "9.56% lost with no limit versus 2.97% with a 3-loss limit. That gap is money you keep for tomorrow."
+    },
+    {
+     "type": "checklist",
+     "title": "Set a daily loss limit",
+     "items": [
+      "Pick a number of losses or a % of the account",
+      "Write it down before the session starts",
+      "When it's hit, close the platform",
+      "Review the day tomorrow, not tonight",
+      "Never raise the limit mid-session"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A daily loss limit turns your worst day into an ordinary bad day.\n\nIllustrative math: risk 1% of the account per trade.\n\n• 3 losses in a row: down 2.97%\n• 10 losses in a row: down 9.56%\n\nStop for the day after 3 losses and that 10-loss day costs you 2.97% instead of 9.56%. The rest stays in the account for tomorrow.\n\nLosses on a bad day tend to bunch up, because that is when you're tired, frustrated and trying to win it back. A limit you set before the session makes the call for you.\n\n(Math with assumed numbers, not market data or a promise of results.)\n\nDo you use a daily loss limit? What's yours?",
+   "hashtags": [
+    "#riskmanagement",
+    "#tradingdiscipline",
+    "#daytrading",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Risk math",
+    "hook": "A **3-loss** daily limit caps a bad day near **3%**, not **9.6%**.",
+    "chart_slide": 2,
+    "chart_kicker": "Risk 1% per trade",
+    "scenes": [
+     {
+      "lines": [
+       "3 losses: down **2.97%**",
+       "10 losses: down **9.56%**",
+       "The limit stops you at **3**"
+      ]
+     },
+     {
+      "big": [
+       "Decide your limit",
+       "**before** the session."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
