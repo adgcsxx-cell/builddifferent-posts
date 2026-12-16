@@ -10199,6 +10199,458 @@
      }
     ]
    }
+  },
+  {
+   "id": "56-best-trades-removed",
+   "pillar": "Systems",
+   "label": "Lesson 56 · Systems",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "System testing",
+     "title": "Remove the best **3** of 50 trades and the profit becomes a **loss**.",
+     "sub": "A quick test for how fragile a backtest really is."
+    },
+    {
+     "type": "text",
+     "title": "The example",
+     "body": "A made-up list of 50 trades, measured in R (1R = the amount risked on a trade).\n- 30 losses of **−1R**\n- 17 wins of **+1.5R**\n- 3 big wins of **+7R**",
+     "callout": "Total: −30 + 25.5 + 21 = +16.5R."
+    },
+    {
+     "type": "chart",
+     "title": "Take out the winners, one by one",
+     "body": "The same 50 trades, with the biggest winners removed.",
+     "chart": {
+      "kind": "line",
+      "title": "Total result (R)",
+      "x": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "series": [
+       {
+        "name": "Total result",
+        "values": [
+         16.5,
+         9.5,
+         2.5,
+         -4.5
+        ],
+        "focus": true,
+        "end_label": "−4.5R"
+       }
+      ],
+      "y_format": "{:g}",
+      "y_ticks": [
+       -5,
+       0,
+       5,
+       10,
+       15,
+       20
+      ],
+      "x_label": "Best trades removed",
+      "x_ticks": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "area": false,
+      "zero_line": true,
+      "points": [
+       {
+        "series": 0,
+        "x": 0,
+        "label": "+16.5R",
+        "dx": 28,
+        "dy": -42
+       }
+      ]
+     },
+     "note": "Made-up trades for illustration. Not market data."
+    },
+    {
+     "type": "stat",
+     "kicker": "Where the profit came from",
+     "value": "45%",
+     "label": "of all the winning R came from just 3 trades.",
+     "body": "3 × 7R = 21R, out of 46.5R won in total. Those 3 trades are 6% of the list."
+    },
+    {
+     "type": "text",
+     "title": "What it does and doesn't mean",
+     "body": "- Trend-style systems often rely on a few big winners. That alone is **not** a flaw.\n- It does mean that skipping one trade can change the whole result.\n- It also means 50 trades may be too few to know how often the big ones come.",
+     "callout": "Fragile doesn't mean wrong. It means unproven."
+    },
+    {
+     "type": "checklist",
+     "title": "Run this on your own log",
+     "items": [
+      "Sort all trades from best to worst",
+      "Remove the top 1, 2 and 3 and re-total",
+      "Check if the big wins share one date or event",
+      "If the total flips, collect more trades first",
+      "Ask if you would really have held those winners"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "One quick way to stress a backtest: delete its best trades.\n\nMade-up example, 50 trades measured in R (1R = the amount risked):\n• 30 losses of −1R\n• 17 wins of +1.5R\n• 3 wins of +7R\n\nTotal: +16.5R. Now remove the best trades:\n• Without the best 1: +9.5R\n• Without the best 2: +2.5R\n• Without the best 3: −4.5R\n\nThree trades out of 50 decided whether the system made or lost money.\n\nThat isn't automatically bad. Systems that ride trends often depend on a few big winners. But it tells you the result is fragile: miss one trade and the picture changes, and 50 trades may be too few to know how often the big ones show up.\n\n(Invented trades for illustration, not market data or real results.)\n\nHave you tried this on your own log? Save it for your next review.",
+   "hashtags": [
+    "#backtesting",
+    "#tradingsystem",
+    "#tradingjournal",
+    "#systematictrading",
+    "#tradingeducation"
+   ],
+   "reel": {
+    "kicker": "Backtest check",
+    "hook": "Remove the best **3** of 50 trades and the profit becomes a **loss**.",
+    "chart_slide": 3,
+    "chart_kicker": "Made-up example, 50 trades",
+    "scenes": [
+     {
+      "lines": [
+       "All 50 trades: **+16.5R**",
+       "Without the best 1: +9.5R",
+       "Without the best 2: +2.5R",
+       "Without the best 3: **−4.5R**"
+      ]
+     },
+     {
+      "big": [
+       "Delete your best trades.",
+       "See what is **left**."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "57-protective-put",
+   "pillar": "Options",
+   "label": "Lesson 57 · Options",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Option strategies",
+     "title": "A protective put turns a **20** point loss into **7**.",
+     "sub": "What the protection costs, and what it leaves uncovered."
+    },
+    {
+     "type": "chart",
+     "title": "Shares alone vs shares + put",
+     "body": "Illustrative: own shares bought at 100. Buy the 95 put for 2.",
+     "chart": {
+      "kind": "line",
+      "title": "Profit or loss per share at expiry",
+      "x": [
+       80,
+       81,
+       82,
+       83,
+       84,
+       85,
+       86,
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126,
+       127,
+       128,
+       129,
+       130
+      ],
+      "series": [
+       {
+        "name": "Shares + put",
+        "values": [
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -7.0,
+         -6.0,
+         -5.0,
+         -4.0,
+         -3.0,
+         -2.0,
+         -1.0,
+         0.0,
+         1.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         6.0,
+         7.0,
+         8.0,
+         9.0,
+         10.0,
+         11.0,
+         12.0,
+         13.0,
+         14.0,
+         15.0,
+         16.0,
+         17.0,
+         18.0,
+         19.0,
+         20.0,
+         21.0,
+         22.0,
+         23.0,
+         24.0,
+         25.0,
+         26.0,
+         27.0,
+         28.0
+        ],
+        "focus": true
+       },
+       {
+        "name": "Shares alone",
+        "values": [
+         -20.0,
+         -19.0,
+         -18.0,
+         -17.0,
+         -16.0,
+         -15.0,
+         -14.0,
+         -13.0,
+         -12.0,
+         -11.0,
+         -10.0,
+         -9.0,
+         -8.0,
+         -7.0,
+         -6.0,
+         -5.0,
+         -4.0,
+         -3.0,
+         -2.0,
+         -1.0,
+         0.0,
+         1.0,
+         2.0,
+         3.0,
+         4.0,
+         5.0,
+         6.0,
+         7.0,
+         8.0,
+         9.0,
+         10.0,
+         11.0,
+         12.0,
+         13.0,
+         14.0,
+         15.0,
+         16.0,
+         17.0,
+         18.0,
+         19.0,
+         20.0,
+         21.0,
+         22.0,
+         23.0,
+         24.0,
+         25.0,
+         26.0,
+         27.0,
+         28.0,
+         29.0,
+         30.0
+        ]
+       }
+      ],
+      "area": false,
+      "zero_line": true,
+      "y_format": "{:g}",
+      "y_ticks": [
+       -20,
+       -10,
+       0,
+       10,
+       20,
+       30
+      ],
+      "x_label": "Price at expiry",
+      "x_ticks": [
+       80,
+       90,
+       100,
+       110,
+       120,
+       130
+      ],
+      "end_dots": false,
+      "points": [
+       {
+        "series": 0,
+        "x": 86,
+        "label": "Loss stops at −7",
+        "dx": -60,
+        "dy": -95
+       }
+      ]
+     },
+     "note": "Illustrative prices. Ignores costs, dividends and taxes."
+    },
+    {
+     "type": "compare",
+     "title": "What the put changes",
+     "cards": [
+      {
+       "name": "Shares alone",
+       "rows": [
+        [
+         "Cost",
+         "100"
+        ],
+        [
+         "Loss at 80",
+         "−20"
+        ],
+        [
+         "Gain at 130",
+         "+30"
+        ]
+       ],
+       "result": "100",
+       "result_label": "breakeven at expiry",
+       "pill": "No floor",
+       "neutral": true
+      },
+      {
+       "name": "Shares + put",
+       "rows": [
+        [
+         "Premium paid",
+         "−2"
+        ],
+        [
+         "Loss at 80",
+         "−7"
+        ],
+        [
+         "Gain at 130",
+         "+28"
+        ]
+       ],
+       "result": "102",
+       "result_label": "breakeven at expiry",
+       "pill": "Floor at −7",
+       "good": true
+      }
+     ],
+     "body": "Max loss = cost 100 − strike 95 + premium 2 = **7**. Below 95, the put gains what the shares lose."
+    },
+    {
+     "type": "text",
+     "title": "The protection isn't free",
+     "body": "- If the price stays at 100, the shares are flat and you are down **2**.\n- The first **5** points of a fall are still yours, like a deductible.\n- The put expires. To stay covered you pay a new premium each time.",
+     "callout": "You swap a small certain cost for a known worst case."
+    },
+    {
+     "type": "checklist",
+     "title": "Before buying protection",
+     "items": [
+      "Work out the max loss: cost − strike + premium",
+      "Note the new, higher breakeven",
+      "Check the expiry covers the period you care about",
+      "Add up the cost if you keep renewing it",
+      "Compare it with simply holding a smaller position"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A protective put works a lot like insurance on shares you own: a premium, a deductible and an expiry date.\n\nIllustrative example: you own shares bought at 100 and buy the 95 put for 2.\n\n• Max loss at expiry: 7 (100 − 95 + 2), however far the price falls\n• At 80 the shares alone lose 20; with the put you lose 7\n• Breakeven rises from 100 to 102\n• At 130 the shares alone gain 30; with the put you gain 28\n• If the price stays at 100, you are down the 2 you paid\n\nThe first 5 points of a fall are still yours, and the cover ends at expiry. Renewing it again and again adds up.\n\n(Illustrative numbers. Ignores costs, dividends and taxes. Not a recommendation.)\n\nWould you rather pay for protection or hold a smaller position?",
+   "hashtags": [
+    "#optionstrading",
+    "#protectiveput",
+    "#hedging",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Options",
+    "hook": "A protective put turns a **20** point loss into **7**.",
+    "chart_slide": 2,
+    "chart_kicker": "Payoff at expiry",
+    "scenes": [
+     {
+      "lines": [
+       "Own shares bought at 100",
+       "Buy the 95 put for **2**",
+       "At 80 you lose **7**, not 20",
+       "Breakeven moves up to **102**"
+      ]
+     },
+     {
+      "big": [
+       "A known worst case,",
+       "for a **price**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
