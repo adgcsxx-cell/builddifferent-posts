@@ -1,0 +1,22 @@
+Having an edge is not enough. Bet size decides what you keep.
+
+A thought experiment: a coin wins 55% of the time, and wins or losses equal your bet. You bet a fixed % of your money each time, 100 times, and win exactly 55.
+
+Start with ₹1,00,000:
+• 10% per bet → about ₹1,65,010
+• 20% per bet → about ₹98,632
+• 30% per bet → about ₹19,783
+
+Same coin, same wins. Why? A win then a loss at 30% is 1.3 × 0.7 = 0.91. Every pair shrinks you by 9%, and the 55% edge can't make that back.
+
+The odds of finishing below where you started also climb: about 31% at a 10% bet, 69% at 30%.
+
+(Pure math with a made-up coin, not market data or a sizing recommendation.)
+
+Do you decide your size before the trade? Save this for later.
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#riskmanagement #positionsizing #probability #moneymanagement #tradingeducation
