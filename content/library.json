@@ -10651,6 +10651,114 @@
      }
     ]
    }
+  },
+  {
+   "id": "58-loss-aversion",
+   "pillar": "Psychology",
+   "label": "Lesson 58 · Psychology",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Psychology",
+     "title": "Win **150** or lose **100** on a coin flip. Many people still say no.",
+     "sub": "Why a loss feels bigger than an equal gain, and what that does to decisions."
+    },
+    {
+     "type": "chart",
+     "title": "The edge needs repeats to show",
+     "body": "Illustrative: a fair coin. Heads you gain 150, tails you lose 100.",
+     "chart": {
+      "kind": "bar",
+      "title": "Chance of being down overall",
+      "categories": [
+       "1",
+       "2",
+       "5",
+       "10",
+       "20",
+       "50",
+       "100"
+      ],
+      "values": [
+       50.0,
+       25.0,
+       18.8,
+       17.2,
+       13.2,
+       5.9,
+       1.8
+      ],
+      "value_format": "{:.0f}%",
+      "highlight": [
+       0
+      ],
+      "x_label": "Number of flips",
+      "label_all": true
+     },
+     "note": "Math: exact binomial odds for a fair coin. Not market data or a forecast."
+    },
+    {
+     "type": "formula",
+     "title": "Average result per flip",
+     "formula": "Average per flip =\n0.5 × 150 − 0.5 × 100 = +25",
+     "body": "On average the deal is positive. But one flip is still a 50% chance of losing 100, and that is the part people feel."
+    },
+    {
+     "type": "text",
+     "title": "Why it happens",
+     "body": "Studies of loss aversion suggest many people feel a loss roughly twice as strongly as an equal gain.\n- Lose 100 feels like it outweighs win 150\n- So a sound decision gets judged by one painful outcome",
+     "callout": "The feeling looks at one flip. The math looks at many."
+    },
+    {
+     "type": "text",
+     "title": "How it shows up in trading",
+     "body": "- Taking small profits early to lock in the good feeling\n- Holding a loser to avoid making the loss real\n- Dropping a tested rule after one or two losses",
+     "callout": "Judge a rule over many trades, not the last one."
+    },
+    {
+     "type": "checklist",
+     "title": "Working with loss aversion",
+     "items": [
+      "Decide exits before you enter",
+      "Size so one loss is easy to accept",
+      "Review decisions in batches, not one by one",
+      "Ask: would I take this again at the same odds?"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Here's a coin flip: heads you gain 150, tails you lose 100. On average it pays +25 a flip, yet many people turn it down.\n\nThat's loss aversion: a loss tends to feel about twice as strong as an equal gain.\n\nThe math (exact odds for a fair coin):\n\n• 1 flip: 50% chance you end up down\n• 10 flips: 17%\n• 20 flips: 13%\n• 50 flips: 6%\n• 100 flips: 2%\n\nThe edge only shows up over many repeats. Judge it by one flip and the 100 loss feels bigger than the 150 gain.\n\nIn trading it shows up as cutting winners early, holding losers, and dropping a tested rule after a couple of losses.\n\n(Illustrative math, not market data or a promise of returns.)\n\nWould you take the flip once? What about 100 times?",
+   "hashtags": [
+    "#tradingpsychology",
+    "#lossaversion",
+    "#behavioralfinance",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Psychology",
+    "hook": "Win **150** or lose **100** on a coin flip. Many people still say no.",
+    "chart_slide": 2,
+    "chart_kicker": "Chance of being down",
+    "scenes": [
+     {
+      "lines": [
+       "Average per flip: **+25**",
+       "1 flip: down **50%** of the time",
+       "20 flips: down **13%**",
+       "100 flips: down **2%**"
+      ]
+     },
+     {
+      "big": [
+       "A loss feels bigger.",
+       "The math needs **many** flips."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
