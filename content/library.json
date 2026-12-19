@@ -10759,6 +10759,275 @@
      }
     ]
    }
+  },
+  {
+   "id": "59-starting-later",
+   "pillar": "Fundamentals",
+   "label": "Lesson 59 · Fundamentals",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Fundamentals",
+     "title": "Start **10 years** later and you may end with about **65%** less.",
+     "sub": "Why time matters more than the monthly amount in compounding math."
+    },
+    {
+     "type": "chart",
+     "title": "Same ₹5,000 a month, different start",
+     "body": "Illustrative: ₹5,000 every month at an assumed 10% a year, until the same end date.",
+     "chart": {
+      "kind": "bar",
+      "title": "Value at the end (₹ lakh)",
+      "categories": [
+       "15 yrs",
+       "20 yrs",
+       "25 yrs",
+       "30 yrs"
+      ],
+      "values": [
+       19.9,
+       35.9,
+       61.7,
+       103.1
+      ],
+      "value_format": "{:.1f}",
+      "highlight": [
+       3
+      ],
+      "x_label": "Years of investing",
+      "label_all": true
+     },
+     "note": "Math: assumed 10% a year, compounded monthly. Not a forecast or a promise of returns."
+    },
+    {
+     "type": "compare",
+     "title": "30 years vs 20 years",
+     "cards": [
+      {
+       "name": "Start now",
+       "rows": [
+        [
+         "Monthly",
+         "₹5,000"
+        ],
+        [
+         "Years",
+         "30"
+        ],
+        [
+         "Put in",
+         "₹18 lakh"
+        ]
+       ],
+       "result": "₹1.03 cr",
+       "result_label": "Value at the end",
+       "pill": "Earlier",
+       "good": true
+      },
+      {
+       "name": "Start 10 years later",
+       "rows": [
+        [
+         "Monthly",
+         "₹5,000"
+        ],
+        [
+         "Years",
+         "20"
+        ],
+        [
+         "Put in",
+         "₹12 lakh"
+        ]
+       ],
+       "result": "₹35.9 lakh",
+       "result_label": "Value at the end",
+       "pill": "Later",
+       "neutral": true
+      }
+     ],
+     "body": "You put in one third less, but end with about 65% less. The last 10 years do the heavy lifting."
+    },
+    {
+     "type": "formula",
+     "title": "Why the gap is so big",
+     "formula": "Growth builds on growth\n10% of a big pile > 10% of a small pile",
+     "body": "In the 30 year case, ₹18 lakh put in grows to about 5.7 times. In the 20 year case, ₹12 lakh grows to about 3 times."
+    },
+    {
+     "type": "checklist",
+     "title": "What this math teaches",
+     "items": [
+      "Time in the plan matters as much as the amount",
+      "Small steady amounts add up over decades",
+      "The assumed rate is a guess, not a promise",
+      "Real returns can be lower, uneven or negative"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Two people put ₹5,000 a month into the same plan. One starts 10 years later. The gap at the end is far bigger than 10 years of payments.\n\nIllustrative math, assuming 10% a year, compounded monthly, to the same end date:\n\n• 30 years: put in ₹18 lakh, ends at about ₹1.03 crore\n• 20 years: put in ₹12 lakh, ends at about ₹35.9 lakh\n\nOne third less put in, about 65% less at the end. Growth builds on growth, so the last years matter most.\n\n(Assumed rate for the math only. Not a forecast, not a promise of returns, and real returns can be lower or negative.)\n\nDid this change how you think about time? Save it.",
+   "hashtags": [
+    "#compounding",
+    "#personalfinance",
+    "#investingeducation",
+    "#financialliteracy",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Compounding math",
+    "hook": "Start **10 years** later and you may end with about **65%** less.",
+    "chart_slide": 2,
+    "chart_kicker": "Value at the end (₹ lakh)",
+    "scenes": [
+     {
+      "lines": [
+       "₹5,000 a month, assumed 10%",
+       "30 years: about **₹1.03 crore**",
+       "20 years: about **₹35.9 lakh**",
+       "Put in only **₹6 lakh** less"
+      ]
+     },
+     {
+      "big": [
+       "Growth builds on growth.",
+       "The **last** years matter most."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "60-fixed-percent-risk",
+   "pillar": "Risk",
+   "label": "Lesson 60 · Risk",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Risk",
+     "title": "20 losses in a row: **−40%** with fixed rupees, **−33%** with a fixed **2%**.",
+     "sub": "Why risking a percent of today's account shrinks your bets in a drawdown."
+    },
+    {
+     "type": "chart",
+     "title": "Account after a losing streak",
+     "body": "Illustrative: ₹1,00,000 account. Fixed rupees risks ₹2,000 every trade. Fixed percent risks 2% of what is left.",
+     "chart": {
+      "kind": "bar",
+      "title": "Drawdown after 20 losses",
+      "categories": [
+       "Fixed ₹2,000",
+       "Fixed 2%"
+      ],
+      "values": [
+       40.0,
+       33.2
+      ],
+      "value_format": "-{:.0f}%",
+      "highlight": [
+       1
+      ],
+      "label_all": true
+     },
+     "note": "Math: 20 straight losses, no costs. Not market data or a forecast."
+    },
+    {
+     "type": "compare",
+     "title": "Same streak, two rules",
+     "cards": [
+      {
+       "name": "Fixed ₹2,000",
+       "rows": [
+        [
+         "After 10 losses",
+         "₹80,000"
+        ],
+        [
+         "After 20 losses",
+         "₹60,000"
+        ],
+        [
+         "20th loss",
+         "₹2,000"
+        ]
+       ],
+       "result": "+66.7%",
+       "result_label": "Needed to recover",
+       "pill": "Fixed rupees",
+       "neutral": true
+      },
+      {
+       "name": "Fixed 2%",
+       "rows": [
+        [
+         "After 10 losses",
+         "₹81,707"
+        ],
+        [
+         "After 20 losses",
+         "₹66,761"
+        ],
+        [
+         "20th loss",
+         "₹1,362"
+        ]
+       ],
+       "result": "+49.8%",
+       "result_label": "Needed to recover",
+       "pill": "Fixed percent",
+       "good": true
+      }
+     ],
+     "body": "With a fixed percent, each loss is a little smaller than the last, so the hole stays shallower."
+    },
+    {
+     "type": "formula",
+     "title": "The rule",
+     "formula": "Risk per trade =\naccount today × 2%",
+     "body": "₹1,00,000 × 2% = ₹2,000 on trade 1. After 19 losses the account is about ₹68,123, so trade 20 risks about ₹1,362."
+    },
+    {
+     "type": "text",
+     "title": "The trade-off",
+     "body": "- Bets shrink in a drawdown, which slows the damage\n- Bets also start smaller, so recovering takes more winning trades\n- It does not fix a strategy with no edge",
+     "callout": "It slows the bleeding. It does not stop it."
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Two traders hit the same 20 losses in a row. One loses 40%, the other 33%. The only difference is how they size.\n\nIllustrative math, ₹1,00,000 account, no costs:\n\n• Fixed ₹2,000 a trade: ₹60,000 left, needs +66.7% to recover\n• Fixed 2% of the current account: about ₹66,761 left, needs about +49.8%\n\nWith a fixed percent, every loss shrinks the next bet. Trade 20 risks about ₹1,362, not ₹2,000.\n\nIt slows the damage. It does not turn a losing strategy into a winning one.\n\n(Illustrative math, not market data or a promise of returns.)\n\nDo you size in rupees or in percent?",
+   "hashtags": [
+    "#riskmanagement",
+    "#positionsizing",
+    "#tradingeducation",
+    "#tradingpsychology",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Risk math",
+    "hook": "20 losses in a row: **−40%** with fixed rupees, **−33%** with a fixed **2%**.",
+    "chart_slide": 2,
+    "chart_kicker": "Drawdown after 20 losses",
+    "scenes": [
+     {
+      "lines": [
+       "Start: **₹1,00,000**",
+       "Fixed ₹2,000: **₹60,000** left",
+       "Fixed 2%: about **₹66,761** left",
+       "Trade 20 risks only **₹1,362**"
+      ]
+     },
+     {
+      "big": [
+       "Fixed percent shrinks your bets.",
+       "It slows the **damage**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
