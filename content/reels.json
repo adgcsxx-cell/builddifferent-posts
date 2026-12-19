@@ -286,5 +286,11 @@
   "date": "2026-12-18",
   "file": "reels/2026-12-18-47-covered-call.mp4",
   "result": "18084324662772588 (published on first 'still processing' retry)"
+ },
+ {
+  "id": "49-pe-compression",
+  "date": "2026-12-19",
+  "file": "reels/2026-12-19-49-pe-compression.mp4",
+  "result": "18159658288532304 (published on first 'still processing' retry)"
  }
 ]
