@@ -1,0 +1,22 @@
+Your best backtest might just be your luckiest one.
+
+A thought experiment: take 20 strategies that are pure coin flips. Each trade wins or loses 1R, 50/50, no edge at all. Run each for 100 trades.
+
+One coin-flip strategy wins 59 or more of its 100 trades only 4.4% of the time. But test more of them and the odds that at least one does climb fast:
+• 5 tested → 20.3%
+• 20 tested → 59.6%
+• 100 tested → 98.9%
+
+The best of 20 typically wins about 59 of 100. That's +18R on paper, from pure luck.
+
+Every new idea, tweak or setting you try is another test. So keep count, and always check the winner on data you never used to pick it.
+
+(Pure probability math with made-up coin-flip strategies, not market data.)
+
+How many versions did you test before your current system? Save this for your next backtest.
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#backtesting #systematictrading #algotrading #probability #tradingeducation
