@@ -11028,6 +11028,283 @@
      }
     ]
    }
+  },
+  {
+   "id": "61-tight-stop-costs",
+   "pillar": "Systems",
+   "label": "Lesson 61 · Systems",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Systems",
+     "title": "A **₹2** stop makes the same costs **5×** bigger than a **₹10** stop.",
+     "sub": "Why tight stops can quietly eat a small edge."
+    },
+    {
+     "type": "chart",
+     "title": "Costs per trade, in R",
+     "body": "Illustrative: risk ₹2,000 a trade (1R), and pay ₹1 a share in costs and slippage, round trip.",
+     "chart": {
+      "kind": "bar",
+      "title": "Costs per trade, in R",
+      "categories": [
+       "₹2 stop",
+       "₹4 stop",
+       "₹5 stop",
+       "₹10 stop",
+       "₹20 stop"
+      ],
+      "values": [
+       0.5,
+       0.25,
+       0.2,
+       0.1,
+       0.05
+      ],
+      "value_format": "{:.2f}R",
+      "highlight": [
+       0
+      ],
+      "label_all": true,
+      "x_label": "Stop distance per share"
+     },
+     "note": "Math: fixed rupee risk, ₹1 a share in costs. Not market data."
+    },
+    {
+     "type": "compare",
+     "title": "Same edge, two stops",
+     "cards": [
+      {
+       "name": "₹2 stop",
+       "rows": [
+        [
+         "Shares",
+         "1,000"
+        ],
+        [
+         "Costs",
+         "₹1,000"
+        ],
+        [
+         "Costs in R",
+         "0.5R"
+        ]
+       ],
+       "result": "−0.3R",
+       "result_label": "Per trade, after costs",
+       "pill": "Tight stop",
+       "neutral": true
+      },
+      {
+       "name": "₹10 stop",
+       "rows": [
+        [
+         "Shares",
+         "200"
+        ],
+        [
+         "Costs",
+         "₹200"
+        ],
+        [
+         "Costs in R",
+         "0.1R"
+        ]
+       ],
+       "result": "+0.1R",
+       "result_label": "Per trade, after costs",
+       "pill": "Wider stop",
+       "good": true
+      }
+     ],
+     "body": "Both start with a +0.2R edge before costs. Over 100 trades: −30R with the ₹2 stop, +10R with the ₹10 stop."
+    },
+    {
+     "type": "formula",
+     "title": "The rule",
+     "formula": "Costs in R =\ncost per share / stop distance",
+     "body": "₹1 / ₹2 = 0.5R. ₹1 / ₹10 = 0.1R. A tighter stop means more shares for the same risk, and every share pays the cost."
+    },
+    {
+     "type": "text",
+     "title": "What to check",
+     "body": "- Work out your costs per share, slippage included\n- Divide by your stop distance to get costs in R\n- Backtest with costs, especially with tight stops",
+     "callout": "A tight stop isn't free. It buys more shares, and each one pays."
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Tight stops feel safe. But they can make your costs much bigger, without you noticing.\n\nIllustrative math: you risk ₹2,000 a trade (1R) and pay about ₹1 a share in costs and slippage, round trip.\n\n• ₹2 stop: 1,000 shares, ₹1,000 in costs = 0.5R a trade\n• ₹10 stop: 200 shares, ₹200 in costs = 0.1R a trade\n\nGive both a +0.2R edge before costs. After costs, the ₹2 stop is at −0.3R a trade and the ₹10 stop at +0.1R. Over 100 trades: −30R vs +10R.\n\nThe rule: costs in R = cost per share ÷ stop distance.\n\n(Made-up numbers, not market data or results.)\n\nDo your backtests include costs in R?",
+   "hashtags": [
+    "#systematictrading",
+    "#riskmanagement",
+    "#backtesting",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Hidden costs · Part 1",
+    "hook": "A **₹2** stop makes the same costs **5×** bigger than a **₹10** stop.",
+    "chart_slide": 2,
+    "chart_kicker": "Costs per trade, in R",
+    "scenes": [
+     {
+      "lines": [
+       "Risk ₹2,000, costs ₹1 a share",
+       "₹2 stop: 1,000 shares = **0.5R**",
+       "₹10 stop: 200 shares = **0.1R**"
+      ]
+     },
+     {
+      "big": [
+       "A tighter stop buys more shares.",
+       "Every share pays the **cost**."
+      ]
+     }
+    ],
+    "part": 1,
+    "next": "62-option-spread-cost",
+    "next_title": "Why cheap options cost more to trade"
+   }
+  },
+  {
+   "id": "62-option-spread-cost",
+   "pillar": "Options",
+   "label": "Lesson 62 · Options",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Options",
+     "title": "With a **1-point** spread, a ₹2 option must rise **50%** just to break even.",
+     "sub": "Why the bid-ask spread hits cheap options hardest."
+    },
+    {
+     "type": "chart",
+     "title": "Same spread, different prices",
+     "body": "Illustrative: every option has a 1-point gap between bid and ask. You buy at the ask and later sell at the bid.",
+     "chart": {
+      "kind": "bar",
+      "title": "Rise needed just to break even",
+      "categories": [
+       "₹50",
+       "₹20",
+       "₹10",
+       "₹5",
+       "₹2"
+      ],
+      "values": [
+       2.0,
+       5.0,
+       10.0,
+       20.0,
+       50.0
+      ],
+      "value_format": "{:.0f}%",
+      "highlight": [
+       4
+      ],
+      "label_all": true,
+      "x_label": "Option price (mid)"
+     },
+     "note": "Illustrative prices with a 1-point spread. Not real quotes. Ignores charges."
+    },
+    {
+     "type": "compare",
+     "title": "Buy at the ask, sell at the bid",
+     "cards": [
+      {
+       "name": "₹50 option",
+       "rows": [
+        [
+         "Bid / ask",
+         "49.5 / 50.5"
+        ],
+        [
+         "You buy at",
+         "50.5"
+        ],
+        [
+         "Break-even mid",
+         "51"
+        ]
+       ],
+       "result": "+2%",
+       "result_label": "Rise needed",
+       "pill": "Spread is small",
+       "neutral": true
+      },
+      {
+       "name": "₹2 option",
+       "rows": [
+        [
+         "Bid / ask",
+         "1.5 / 2.5"
+        ],
+        [
+         "You buy at",
+         "2.5"
+        ],
+        [
+         "Break-even mid",
+         "3"
+        ]
+       ],
+       "result": "+50%",
+       "result_label": "Rise needed",
+       "pill": "Spread is huge",
+       "neutral": true
+      }
+     ],
+     "body": "Until the bid reaches what you paid, you're behind, even if the price hasn't moved."
+    },
+    {
+     "type": "formula",
+     "title": "The rule",
+     "formula": "Rise needed =\nspread / mid price",
+     "body": "1 / 50 = 2%. 1 / 2 = 50%. This assumes the spread stays the same. It often widens in fast markets, and charges add more."
+    },
+    {
+     "type": "text",
+     "title": "Before you buy a cheap option",
+     "body": "- Look at the bid and the ask, not just the last price\n- Work out the spread as a % of the price\n- Use limit orders, not market orders",
+     "callout": "Cheap options are often the most expensive to trade."
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A ₹2 option looks cheap. But the price you can buy at and the price you can sell at are not the same.\n\nIllustrative math, with a 1-point gap between bid and ask:\n\n• ₹50 option: bid 49.5, ask 50.5. You buy at 50.5, so the mid must reach 51 to break even: +2%\n• ₹2 option: bid 1.5, ask 2.5. You buy at 2.5, so the mid must reach 3: +50%\n\nThe rule: rise needed = spread ÷ mid price. And that's before charges, or a spread that widens when markets move fast.\n\n(Made-up prices, not real quotes or a recommendation.)\n\nDo you check the spread before you buy an option?",
+   "hashtags": [
+    "#optionstrading",
+    "#optionseducation",
+    "#derivatives",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Hidden costs · Part 2",
+    "hook": "With a **1-point** spread, a ₹2 option must rise **50%** just to break even.",
+    "chart_slide": 2,
+    "chart_kicker": "Rise needed to break even",
+    "scenes": [
+     {
+      "lines": [
+       "Bid ₹1.5, ask ₹2.5",
+       "You buy at **₹2.5**",
+       "Break even only at mid **₹3**"
+      ]
+     },
+     {
+      "big": [
+       "Cheap options aren't cheap to **trade**.",
+       "Check the spread first."
+      ]
+     }
+    ],
+    "part": 2,
+    "prev": "61-tight-stop-costs"
+   }
   }
  ]
 }
