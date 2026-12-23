@@ -1,0 +1,20 @@
+Selling a call against shares you own is often called "extra income". It is really a trade: cash now for a cap later.
+
+Illustrative example: you own shares bought at 100 and sell the 110 call for 3.
+
+• Breakeven at expiry drops from 100 to 97
+• Max gain is 13 (110 − 100 + 3). Above 110 the shares are called away
+• At 80 the shares alone lose 20; the covered call still loses 17
+• At 130 the shares alone gain 30; the covered call stops at 13
+
+So the premium is a small cushion, not protection. You keep most of the downside and give up the big upside.
+
+(Illustrative numbers. Ignores costs, dividends and margin. Not a recommendation.)
+
+Would you be fine selling at the strike? That's the first question to ask.
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#optionstrading #coveredcall #optionsstrategies #tradingeducation #stockmarketindia
