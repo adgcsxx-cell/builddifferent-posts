@@ -310,5 +310,11 @@
   "date": "2026-12-23",
   "file": "reels/2026-12-23-52-long-straddle.mp4",
   "result": "18079070315783292"
+ },
+ {
+  "id": "53-checking-too-often",
+  "date": "2026-12-24",
+  "file": "reels/2026-12-24-53-checking-too-often.mp4",
+  "result": "18123640633986901 (published on first 'still processing' retry)"
  }
 ]
