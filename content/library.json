@@ -11305,6 +11305,134 @@
     "part": 2,
     "prev": "61-tight-stop-costs"
    }
+  },
+  {
+   "id": "63-doubling-after-loss",
+   "pillar": "Psychology",
+   "label": "Lesson 63 · Psychology",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Psychology",
+     "title": "Double your size after each loss and **5** losses in a row cost **31%**.",
+     "sub": "The same 5 losses at a fixed 1% risk cost about 4.9%."
+    },
+    {
+     "type": "chart",
+     "title": "Winning it back gets expensive",
+     "body": "Each trade risks 1% of starting capital, doubled after every loss, versus a fixed 1% of current capital.",
+     "chart": {
+      "kind": "line",
+      "title": "Total loss after a losing streak",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ],
+      "series": [
+       {
+        "name": "Double after each loss",
+        "values": [
+         0,
+         1,
+         3,
+         7,
+         15,
+         31,
+         63
+        ],
+        "focus": true,
+        "end_label": "63%"
+       },
+       {
+        "name": "Fixed 1% risk",
+        "values": [
+         0.0,
+         1.0,
+         2.0,
+         3.0,
+         3.9,
+         4.9,
+         5.9
+        ],
+        "end_label": "5.9%"
+       }
+      ],
+      "y_format": "{:.0f}%",
+      "x_label": "Losses in a row",
+      "end_dots": true,
+      "points": [
+       {
+        "series": 0,
+        "x": 5,
+        "label": "31%",
+        "dx": -130,
+        "dy": -10
+       }
+      ]
+     },
+     "note": "Math with assumed numbers. Not market data or a forecast."
+    },
+    {
+     "type": "text",
+     "title": "How the hole grows",
+     "body": "Risk per trade when you double after each loss:\n- Trades 1 to 5: **1%, 2%, 4%, 8%, 16%**\n- Five losses: **31%** gone\n- The sixth trade alone would risk **32%**",
+     "callout": "One normal losing streak decides the whole account."
+    },
+    {
+     "type": "stat",
+     "kicker": "Streaks are normal",
+     "value": "81%",
+     "label": "chance of at least one 5-loss streak in 100 trades at a 50% win rate",
+     "body": "Even 6 losses in a row shows up about 55% of the time. The streak you are betting against is not rare."
+    },
+    {
+     "type": "checklist",
+     "title": "After a loss",
+     "items": [
+      "Keep the next trade at your normal risk",
+      "Never size up to win back a loss",
+      "Set a daily loss limit before the session",
+      "Take a break after a set number of losses"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Doubling your size after a loss feels like a way to win it back fast. The math says it's the fastest way to lose the account.\n\nAssumed example: the first trade risks 1% of starting capital, and you double the risk after every loss.\n\n• Risk per trade: 1%, 2%, 4%, 8%, 16%\n• After 5 losses in a row: 31% gone\n• The sixth trade alone would risk 32%\n• Same 5 losses at a fixed 1% risk: about 4.9%\n\nAnd 5 losses in a row isn't rare. At a 50% win rate, there's about an 81% chance of at least one such streak in 100 trades.\n\nThe urge to win it back is normal. Letting it set your position size is the problem.\n\n(Math with assumed numbers, not market data, a forecast or a promise of returns.)\n\nWhat's your rule after a losing trade? Save this for the next red day.",
+   "hashtags": [
+    "#tradingpsychology",
+    "#riskmanagement",
+    "#tradingdiscipline",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Psychology",
+    "hook": "Double your size after each loss and **5** losses in a row cost **31%**.",
+    "chart_slide": 2,
+    "chart_kicker": "Winning it back gets expensive",
+    "scenes": [
+     {
+      "lines": [
+       "Risk: 1%, 2%, 4%, 8%, 16%",
+       "5 losses: **31%** gone",
+       "Fixed 1% risk: about **4.9%**"
+      ]
+     },
+     {
+      "big": [
+       "The streak isn't rare.",
+       "Doubling makes it **fatal**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
