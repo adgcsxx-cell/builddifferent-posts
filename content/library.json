@@ -11433,6 +11433,101 @@
      }
     ]
    }
+  },
+  {
+   "id": "64-dividend-yield-trap",
+   "pillar": "Fundamentals",
+   "label": "Lesson 64 · Fundamentals",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Fundamentals",
+     "title": "A **10%** dividend yield can just mean the price **halved**.",
+     "sub": "Same ₹10 dividend, half the share price, double the yield."
+    },
+    {
+     "type": "chart",
+     "title": "The dividend stayed the same",
+     "body": "A hypothetical company pays ₹10 a share every year. Only the share price changes.",
+     "chart": {
+      "kind": "bar",
+      "title": "Dividend yield at each share price",
+      "categories": [
+       "₹250",
+       "₹200",
+       "₹150",
+       "₹100"
+      ],
+      "values": [
+       4.0,
+       5.0,
+       6.7,
+       10.0
+      ],
+      "value_format": "{:.1f}%",
+      "highlight": [
+       3
+      ],
+      "x_label": "Share price",
+      "label_all": true
+     },
+     "note": "Math with a hypothetical company. Not market data."
+    },
+    {
+     "type": "formula",
+     "title": "Where the number comes from",
+     "formula": "Dividend yield =\nDividend per share ÷ Share price",
+     "body": "₹10 ÷ ₹200 = **5%**. ₹10 ÷ ₹100 = **10%**. The yield doubled because the price fell, not because the company paid more."
+    },
+    {
+     "type": "text",
+     "title": "Check if the dividend can last",
+     "body": "Say the company earns ₹8 a share but pays ₹10.\n- Payout: **125%** of profit\n- It is paying out more than it earns\n- If the dividend is cut to ₹4, the yield at ₹100 drops to **4%**",
+     "callout": "A yield is based on last year's dividend. The next one is not promised."
+    },
+    {
+     "type": "checklist",
+     "title": "Before trusting a high yield",
+     "items": [
+      "Ask why the price fell",
+      "Compare the dividend with earnings per share",
+      "Look at several years of dividends, not one",
+      "Treat an unusually high yield as a question"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A high dividend yield looks like a bargain. Often it only means the share price has fallen.\n\nDividend yield = dividend per share ÷ share price.\n\nHypothetical company paying ₹10 a share:\n• At ₹250: 4% yield\n• At ₹200: 5% yield\n• At ₹150: 6.7% yield\n• At ₹100: 10% yield\n\nSame dividend every time. Only the price moved.\n\nNow say it earns ₹8 a share. Paying ₹10 means a payout of 125% of profit, more than it earns. If the dividend is cut to ₹4, the yield at ₹100 falls to 4%.\n\n(Made-up numbers for illustration. Not market data or a recommendation.)\n\nHave you ever been tempted by a high yield? Save this for next time.",
+   "hashtags": [
+    "#dividendinvesting",
+    "#stockmarketbasics",
+    "#investingbasics",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Fundamentals",
+    "hook": "A **10%** dividend yield can just mean the price **halved**.",
+    "chart_slide": 2,
+    "chart_kicker": "The dividend stayed the same",
+    "scenes": [
+     {
+      "lines": [
+       "₹10 dividend at ₹200: **5%**",
+       "Same ₹10 at ₹100: **10%**",
+       "Cut to ₹4: back to **4%**"
+      ]
+     },
+     {
+      "big": [
+       "A high yield is a question,",
+       "not an **answer**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
