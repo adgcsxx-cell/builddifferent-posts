@@ -11528,6 +11528,215 @@
      }
     ]
    }
+  },
+  {
+   "id": "65-averaging-down",
+   "pillar": "Risk",
+   "label": "Lesson 65 · Risk",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Risk math",
+     "title": "Averaging down turned a **₹500** planned loss into **₹1,500**.",
+     "sub": "Same trade, same stop idea. One extra buy tripled the damage."
+    },
+    {
+     "type": "chart",
+     "title": "What one extra buy does",
+     "body": "Buy 100 shares at ₹100 with a stop at ₹95. One line exits at the stop. The other buys 100 more at ₹95 and holds.",
+     "chart": {
+      "kind": "line",
+      "title": "Loss on the trade (₹)",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15
+      ],
+      "series": [
+       {
+        "name": "Exit at the stop",
+        "values": [
+         0,
+         100,
+         200,
+         300,
+         400,
+         500,
+         500,
+         500,
+         500,
+         500,
+         500,
+         500,
+         500,
+         500,
+         500,
+         500
+        ],
+        "end_label": "₹500"
+       },
+       {
+        "name": "Averaged down at ₹95",
+        "values": [
+         0,
+         100,
+         200,
+         300,
+         400,
+         500,
+         700,
+         900,
+         1100,
+         1300,
+         1500,
+         1700,
+         1900,
+         2100,
+         2300,
+         2500
+        ],
+        "focus": true,
+        "end_label": "₹2,500"
+       }
+      ],
+      "y_format": "₹{:,.0f}",
+      "y_ticks": [
+       0,
+       500,
+       1000,
+       1500,
+       2000,
+       2500
+      ],
+      "x_label": "Fall from the ₹100 entry (₹)",
+      "x_ticks": [
+       0,
+       5,
+       10,
+       15
+      ],
+      "area": false,
+      "vlines": [
+       {
+        "x": 5,
+        "label": "Stop at ₹95",
+        "side": "right"
+       }
+      ]
+     },
+     "note": "Math with assumed prices. Not market data."
+    },
+    {
+     "type": "text",
+     "title": "Why it feels smart",
+     "body": "After buying 100 more at ₹95, your average price is **₹97.50**.\n- The stock only needs to rise **2.6%** to break even\n- But you now hold **200** shares, not 100\n- Every ₹1 further down now costs **₹200**, not ₹100",
+     "callout": "A lower average price is not a smaller risk. The position just got bigger."
+    },
+    {
+     "type": "compare",
+     "title": "The same fall to ₹90",
+     "cards": [
+      {
+       "name": "Exit at the stop",
+       "rows": [
+        [
+         "Shares",
+         "100"
+        ],
+        [
+         "Exit",
+         "₹95"
+        ],
+        [
+         "Planned risk",
+         "₹500"
+        ]
+       ],
+       "result": "₹500",
+       "result_label": "Loss",
+       "pill": "As planned",
+       "good": true
+      },
+      {
+       "name": "Averaged down",
+       "rows": [
+        [
+         "Shares",
+         "200"
+        ],
+        [
+         "Average",
+         "₹97.50"
+        ],
+        [
+         "Price",
+         "₹90"
+        ]
+       ],
+       "result": "₹1,500",
+       "result_label": "Loss",
+       "pill": "3× the plan",
+       "good": false
+      }
+     ],
+     "body": "On a ₹1,00,000 account that is **1.5%** lost instead of the **0.5%** you planned. At ₹85 it is ₹2,500, or **5×** the plan."
+    },
+    {
+     "type": "checklist",
+     "title": "If you want to add to a trade",
+     "items": [
+      "Decide the full position size before the first buy",
+      "Keep total risk within your per-trade limit",
+      "Never add just because the price is lower",
+      "Move the stop for the whole position, not just the new shares"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Averaging down feels like getting a better price. The math says it makes the bet bigger.\n\nIllustrative trade: buy 100 shares at ₹100, stop at ₹95. Planned risk: ₹500.\n\nPrice hits ₹95. Instead of exiting, you buy 100 more.\n• Average price: ₹97.50\n• Shares held: 200\n• Loss if it falls to ₹90: ₹1,500 (3× the plan)\n• Loss if it falls to ₹85: ₹2,500 (5× the plan)\n\nThe lower average makes a bounce look easy (only 2.6% to break even), but every ₹1 lower now costs ₹200 instead of ₹100.\n\n(Math with assumed numbers, not market data or a recommendation.)\n\nHave you ever averaged down on a losing trade? How did it go?",
+   "hashtags": [
+    "#riskmanagement",
+    "#positionsizing",
+    "#tradingdiscipline",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Risk math",
+    "hook": "Averaging down turned a **₹500** planned loss into **₹1,500**.",
+    "chart_slide": 2,
+    "chart_kicker": "Stop at ₹95, or buy more?",
+    "scenes": [
+     {
+      "lines": [
+       "Buy 100 at ₹100, stop ₹95",
+       "Buy 100 more at ₹95 instead",
+       "At ₹90 the loss is **₹1,500**"
+      ]
+     },
+     {
+      "big": [
+       "A lower average is not",
+       "a **smaller risk**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
