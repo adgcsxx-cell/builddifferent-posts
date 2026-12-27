@@ -1,0 +1,17 @@
+"I've lost 5 in a row, so the next one has to win." It feels like logic. It's the gambler's fallacy.
+
+In a simulation of 1 million trades that each win 50% of the time, the trades taken right after 5 or more losses in a row won 50.1% of the time. No better than any other trade.
+
+The danger is what the feeling makes us do: raise the size to win it all back. Start at 1% risk and double after each loss, and 5 losses cost 1 + 2 + 4 + 8 + 16 = 31% of the account. With a fixed 1% risk, the same streak costs about 4.9%.
+
+And that streak is not rare. At a 50% win rate, the chance of at least one run of 5+ losses in 100 trades is about 81%.
+
+(Math and simulation with hypothetical trades, not market data or results.)
+
+Does your size change after a losing streak? Save this for the next one.
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#tradingpsychology #riskmanagement #tradingdiscipline #tradingeducation #stockmarketindia
