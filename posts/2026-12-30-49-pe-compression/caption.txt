@@ -1,0 +1,22 @@
+A company can grow its profits strongly and its share price can still go nowhere. The reason is the P/E.
+
+Price = EPS × P/E. EPS is profit per share. P/E is what the market pays for each rupee of that profit.
+
+A hypothetical company: EPS ₹25, P/E 30, price ₹750. Profit grows 10% a year for 5 years, so EPS becomes about ₹40.26 (+61%).
+
+Where the price ends up depends on the P/E then:
+• P/E 40 → about ₹1,611 (+115%)
+• P/E 30 → about ₹1,208 (+61%)
+• P/E 20 → about ₹805 (+7%)
+
+Same business result. The price paid for the profit changed.
+
+(Math with a made-up company, not real prices, a forecast or a view on any stock.)
+
+Did you know P/E could move this much on its own? Save this one.
+
+Free position-sizing worksheet + every lesson on Telegram: t.me/builddifferenttrading
+
+Education only, not investment advice. Not SEBI-registered.
+
+#stockmarketbasics #valuation #fundamentalanalysis #investingeducation #stockmarketindia
