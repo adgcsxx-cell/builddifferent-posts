@@ -12595,6 +12595,310 @@
      }
     ]
    }
+  },
+  {
+   "id": "68-last-ten-trades",
+   "pillar": "Psychology",
+   "label": "Lesson 68 · Psychology",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Trading psychology",
+     "title": "A **55%** system wins 5 or fewer of 10 trades about **50%** of the time.",
+     "sub": "Ten trades are too few to judge a system."
+    },
+    {
+     "type": "chart",
+     "title": "Wins in 10 trades",
+     "body": "A system that wins **55%** of its trades, over any 10 trades in a row. The amber bars are the stretches where it looks no better than a coin, or worse.",
+     "chart": {
+      "kind": "bar",
+      "title": "Chance of each number of wins",
+      "categories": [
+       "0",
+       "1",
+       "2",
+       "3",
+       "4",
+       "5",
+       "6",
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "values": [
+       0.0,
+       0.4,
+       2.3,
+       7.5,
+       16.0,
+       23.4,
+       23.8,
+       16.6,
+       7.6,
+       2.1,
+       0.3
+      ],
+      "value_format": "{:.0f}%",
+      "highlight_range": [
+       0,
+       5
+      ],
+      "x_label": "Wins out of 10",
+      "label_all": true
+     },
+     "note": "Exact binomial math for an assumed 55% win rate. Not market data."
+    },
+    {
+     "type": "compare",
+     "title": "Same system, two stretches",
+     "cards": [
+      {
+       "name": "Stretch A",
+       "rows": [
+        [
+         "Wins",
+         "3 of 10"
+        ],
+        [
+         "Win rate",
+         "30%"
+        ],
+        [
+         "Chance",
+         "10%"
+        ]
+       ],
+       "result": "-3.4R",
+       "result_label": "Result",
+       "pill": "Looks broken",
+       "good": false
+      },
+      {
+       "name": "Stretch B",
+       "rows": [
+        [
+         "Wins",
+         "8 of 10"
+        ],
+        [
+         "Win rate",
+         "80%"
+        ],
+        [
+         "Chance",
+         "10%"
+        ]
+       ],
+       "result": "+7.6R",
+       "result_label": "Result",
+       "pill": "Looks brilliant",
+       "neutral": true
+      }
+     ],
+     "body": "Wins pay **1.2R**, losses cost **1R**, so the system makes about **+0.21R** a trade on average. Both stretches come from that same system, about **1 time in 10** each."
+    },
+    {
+     "type": "text",
+     "title": "Why the last 10 trades feel like the truth",
+     "body": "Recent trades are vivid, so they feel like the whole story.\n- A bad stretch makes a working system look broken\n- A good stretch makes an average system look brilliant\n- Over 100 trades, this system wins 45 or fewer only about 3% of the time",
+     "callout": "Judge a system on many trades, not the last few."
+    },
+    {
+     "type": "checklist",
+     "title": "Before you change your system",
+     "items": [
+      "Count how many trades you are judging",
+      "Compare the stretch with what the win rate allows",
+      "Check if you followed the rules on each trade",
+      "Decide in advance how many trades a review needs"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Ten bad trades feel like proof that a system stopped working. The math says otherwise.\n\nTake a system that wins 55% of its trades (assumed). Over any 10 trades in a row:\n\n• 5 or fewer wins: about 50% of the time\n• 3 or fewer wins: about 10%\n• 8 or more wins: about 10%\n\nWith wins of 1.2R and losses of 1R, it averages about +0.21R a trade. Yet a 3-win stretch costs -3.4R and an 8-win stretch makes +7.6R, from the very same system.\n\nOver 100 trades, it wins 45 or fewer only about 3% of the time.\n\n(Exact binomial math with assumed numbers, not market data or a promise of returns.)\n\nHow many trades do you look at before judging a system?",
+   "hashtags": [
+    "#tradingpsychology",
+    "#recencybias",
+    "#tradingsystem",
+    "#tradingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Trading psychology",
+    "hook": "A **55%** system wins 5 or fewer of 10 trades about **50%** of the time.",
+    "chart_slide": 2,
+    "chart_kicker": "Wins in 10 trades",
+    "scenes": [
+     {
+      "lines": [
+       "Same system, wins 55%",
+       "Stretch A: 3 wins, **-3.4R**",
+       "Stretch B: 8 wins, **+7.6R**",
+       "Each about 1 time in 10"
+      ]
+     },
+     {
+      "big": [
+       "10 trades prove little.",
+       "Judge a system on **many** trades."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "69-share-dilution",
+   "pillar": "Fundamentals",
+   "label": "Lesson 69 · Fundamentals",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Fundamentals",
+     "title": "Profits grew **76%**. Earnings per share grew only **45%**.",
+     "sub": "New shares split the profit more ways."
+    },
+    {
+     "type": "chart",
+     "title": "Profit vs profit per share",
+     "body": "A company grows profit **12%** a year and adds **4%** more shares a year (for staff stock options or fundraising), for 5 years.",
+     "chart": {
+      "kind": "line",
+      "title": "Growth, starting at 100",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "series": [
+       {
+        "name": "Profit",
+        "values": [
+         100.0,
+         112.0,
+         125.4,
+         140.5,
+         157.4,
+         176.2
+        ],
+        "end_label": "Profit 176"
+       },
+       {
+        "name": "Earnings per share",
+        "values": [
+         100.0,
+         107.7,
+         116.0,
+         124.9,
+         134.5,
+         144.9
+        ],
+        "focus": true,
+        "end_label": "EPS 145"
+       }
+      ],
+      "y_format": "{:.0f}",
+      "x_label": "Year",
+      "end_dots": true
+     },
+     "note": "Math with assumed growth rates. Not data for any real company."
+    },
+    {
+     "type": "formula",
+     "title": "Why it happens",
+     "formula": "EPS = Profit ÷ Shares",
+     "body": "Issue **25%** more shares with the same profit and EPS falls by **20%**. Your shares now own **20%** less of the company."
+    },
+    {
+     "type": "compare",
+     "title": "After 5 years",
+     "cards": [
+      {
+       "name": "Company",
+       "rows": [
+        [
+         "Profit",
+         "+76%"
+        ],
+        [
+         "Shares",
+         "+22%"
+        ]
+       ],
+       "result": "+76%",
+       "result_label": "Profit growth",
+       "pill": "Headline",
+       "neutral": true
+      },
+      {
+       "name": "Each share",
+       "rows": [
+        [
+         "EPS",
+         "+45%"
+        ],
+        [
+         "Per year",
+         "7.7%"
+        ]
+       ],
+       "result": "+45%",
+       "result_label": "EPS growth",
+       "pill": "What you own",
+       "good": true
+      }
+     ],
+     "body": "Profit grew **12%** a year, but earnings per share grew about **7.7%** a year. Shareholders own a share of profit, so the per-share number is the one that counts."
+    },
+    {
+     "type": "checklist",
+     "title": "Reading a growth story",
+     "items": [
+      "Check EPS growth, not just profit growth",
+      "Compare share count across years",
+      "Look for stock options, fundraising and conversions",
+      "Ask how much growth each share actually keeps"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A company can grow fast while each share grows much slower. The gap is new shares.\n\nExample with assumed numbers: profit grows 12% a year, and the company adds 4% more shares a year for 5 years.\n\n• Profit: +76%\n• Share count: +22%\n• Earnings per share: +45% (about 7.7% a year)\n\nEPS = profit ÷ shares. Issue 25% more shares with the same profit and EPS falls 20%, and each share owns 20% less of the company.\n\nNew shares are not always bad: they can fund growth or pay staff. But the per-share number is what a shareholder owns.\n\n(Math with assumed numbers, not data for any real company or a recommendation.)\n\nDo you check share count when reading results?",
+   "hashtags": [
+    "#fundamentalanalysis",
+    "#stockmarketbasics",
+    "#eps",
+    "#investingeducation",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Fundamentals",
+    "hook": "Profits grew **76%**. Earnings per share grew only **45%**.",
+    "chart_slide": 2,
+    "chart_kicker": "Profit vs profit per share",
+    "scenes": [
+     {
+      "lines": [
+       "Profit: +12% a year",
+       "Shares: +4% a year",
+       "After 5 years: EPS **+45%**"
+      ]
+     },
+     {
+      "big": [
+       "New shares split the profit.",
+       "Watch the **per-share** number."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
