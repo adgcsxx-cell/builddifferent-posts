@@ -111,7 +111,7 @@ Writing a new story (`content/stories/story-NN-<slug>.py`; copy the structure of
    answer in one word, the handle, and no small print: the disclaimer stays in the caption, and a chart with made-up
    numbers says "Example" in its heading. Copy the `end` beat of story-02. Only promise a next episode that will be made.
    Cover (first frame): the profile grid crops it to y 240-1680 and puts a play icon in the top right corner, so keep
-   the title between y 460 and y 1300 and check a crop of the first still.
+   the title between y 460 and y 980 (LinkedIn uses y 430-995 of the first frame) and check both crops.
 5. Look at stills from every beat, and at the moments where things move. Fix anything cut off, overlapping, crude or
    anatomically wrong. Text stays between y 230 and y 1440. Then render, and check a contact sheet of the video.
 
