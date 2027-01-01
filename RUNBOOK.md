@@ -1,8 +1,10 @@
 # Daily posting runbook (@builddifferent.trading)
 
-Posting mix (changed 31 Oct 2026, because Reels reach far more people than carousels on this page):
-- **Reels: Monday to Saturday around 12:55 PM IST** (see "Reels" below).
-- **Carousels: Wednesday and Sunday around 7:20 PM IST** (the daily steps below).
+Posting mix (agreed with Ad on 2 Jan 2027: about 110 posts had brought 4 followers and almost no likes):
+- **Animated story Reels only: Monday, Wednesday and Friday around 12:55 PM IST** (see "Story Reels" below). Mostly
+  Mahabharata, about one in four an animal or nature story. On trial for 10 stories, then compare results with Ad.
+- **Text Reels, memes and carousels are stopped.** Their steps below are kept only in case Ad restarts them. With no
+  story ready, publish nothing that day.
 
 Everything a fresh session needs is in this repository.
 
@@ -30,7 +32,7 @@ Everything a fresh session needs is in this repository.
 9. `python3 build.py mark <id> --date <date> --dir <folder> --result "<post URL or result>"`, commit and push.
 10. Report: one line with the lesson title and the post link.
 
-## Reels (Monday to Saturday around 12:55 PM IST)
+## Reels (Monday, Wednesday, Friday around 12:55 PM IST)
 
 A Reel is a 12-18 second video with one idea: a full-screen hook with the lesson's chart drawing itself in,
 one or two short text beats, and a follow ending, over original generated sound. It is built from the lesson's
@@ -63,12 +65,13 @@ one or two short text beats, and a follow ending, over original generated sound.
 7. `python3 build.py mark-reel <id> --date <date> --file <file> --result "<link or result>"`, commit and push.
 8. Report: one line with the lesson title, part 1 or 2, and the Reel link.
 
-### Story Reels (the daily format since January 2027)
+### Story Reels (the only format since January 2027)
 
 Ad asked on 1 Jan 2027 for one narrated, illustrated story Reel a day in place of the short text Reels, and reviews
 each one. A story is 30-55 s: an animal or nature scene explains one lesson, cutting between the scene and charts.
 `next_reel` picks the first story in `content/stories/` that has no Reel yet and no `"hold": True` line in its META
-(after any promised part 2). With no story ready it falls back to a meme or short Reel, so a day is never missed.
+(after any promised part 2). With no story ready, `status` would name a short
+Reel; do not publish it (text Reels are stopped), make a story instead.
 
 **The review window.** Each run publishes the story that Ad was sent the day before, then makes the next one and sends
 him that video. It goes out at the next run unless he says otherwise. If he asks for a change, fix the story file and
