@@ -426,9 +426,12 @@ def cmd_reel(a):
             print(json.dumps({"error": "story problems", "id": pid, "problems": errs}, ensure_ascii=False))
             return 3
         path, secs = story.make(mod, os.path.join(HERE, "reels", f"{today}-{pid}.mp4"))
+        cover = path[:-4] + ".jpg"                          # first frame, cropped 4:5, for the LinkedIn preview
+        import subprocess
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", "crop=1080:1350:0:300", "-frames:v", "1", "-q:v", "2", cover], check=True)
         problems = reel.check_specs(path)
         rel = os.path.relpath(path, HERE)
-        print(json.dumps({"id": pid, "part": None, "kind": "story", "title": mod.META["title"], "file": rel,
+        print(json.dumps({"id": pid, "part": None, "kind": "story", "cover_url": urls_for([os.path.relpath(cover, HERE)])[0], "title": mod.META["title"], "file": rel,
                           "url": urls_for([rel])[0], "seconds": round(secs, 1),
                           "mb": round(os.path.getsize(path) / 1e6, 2), "problems": problems,
                           "caption": meme_caption(mod.META)}, ensure_ascii=False, indent=1))

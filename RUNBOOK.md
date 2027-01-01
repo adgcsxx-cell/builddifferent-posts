@@ -84,6 +84,16 @@ The voice (`bd/voice.py`, Kokoro-82M, Apache-2.0) downloads itself from npm once
 - `python3 build.py reel --date <date>` renders it. This takes 5-8 minutes, so run it in the background and poll.
 - `mark-reel` works as for any Reel. Files are 8-12 MB each; commit only the final render.
 
+**LinkedIn** (Ad's standing yes, 2 Jan 2027): once a Reel is live on Instagram, share it once on his profile "Build
+Different Trading" (Zapier LinkedInCLIAPI, action `share`, connection 0288c746-cb33-81bb-a050-795471f02d7b).
+- Get the Reel's link: GET https://graph.facebook.com/v21.0/<media id>?fields=permalink with the Instagram GET tool.
+- `comment`: 60-120 words in short lines: the story in two lines, the trading parallel, the example numbers, the
+  question from the Reel's ending, "Watch the 45-second story: <link>", "(Example numbers, for education only. Not
+  investment advice.)", then 3 hashtags. `visibility__code` "anyone"; `content__title` the story title;
+  `content__description` one line; `content__submitted_url` the Reel link; `content__submitted_image_url` the
+  `cover_url` printed by `build.py reel` (commit the .jpg with the video).
+- Share once. Retry only if the error clearly says nothing was posted. A LinkedIn failure never blocks Instagram.
+
 Writing a new story (`content/stories/story-NN-<slug>.py`; copy the structure of `story-01-whale-breath.py`):
 1. Choose a lesson whose point has a true parallel in nature, and a different animal, setting and palette from the
    last ten stories. The nature facts must be true; look them up if unsure. Rotate pillars.
