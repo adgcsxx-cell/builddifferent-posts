@@ -17,8 +17,10 @@ META = {
                "• Exit decided in advance at ₹95: loss of ₹500\n"
                "• No exit, price falls to ₹85: loss of ₹1,500, three times as much\n\n"
                "Before you enter, write down the price that proves your idea wrong. That is your exit.\n\n"
-               "(Illustrative math, no costs. Gaps can make a real loss bigger than planned. Not market data.)\n\n"
-               "Do you decide your exit before or after you enter?",
+               "(Example numbers, not market data. A price gap can make a real loss bigger than planned.)\n\n"
+               "Who should teach the next lesson: Karna, Arjuna or Bhishma? Tell me in the comments.",
+    "speed": 1.03,
+    "keys": ["Abhimanyu", "Chakravyuh", "out", "exit", "closed", "never", "Krishna", "plan", "Arjuna"],
     "hashtags": ["#mahabharata", "#riskmanagement", "#stoploss", "#tradingpsychology", "#tradingeducation"],
 }
 QTY, ENTRY, EXIT, LOW = 100, 100, 95, 85
@@ -387,10 +389,6 @@ def maze(c, t, u, b):
     vyuh(c, t * .5 + 1, z=lerp(.98, 1.04, u))
     vignette(c, .55)
     text(c, "The Chakravyuh", 540, 330, 84, INK, a=out(ramp(t, .1, .4)), shadow=14)
-    q = out(ramp(t, b.cue(2) + .5, .3))
-    text(c, "Way in: learned", 300, 1262, 42, GREEN, "bold", q, shadow=10)
-    q = out(ramp(t, lerp(b.cue(2), b.end(2), .62), .3))
-    text(c, "Way out: never", 780, 1262, 42, RED, "bold", q, shadow=10)
 
 
 def breakin(c, t, u, b):
@@ -406,6 +404,8 @@ def breakin(c, t, u, b):
 
 def stand(c, t, u, b):
     """The chariot wheel raised as a shield, spears closing in."""
+    z = 1 + .13 * smooth(u)
+    c.translate(540, 820); c.scale(z, z); c.translate(-540, -820)
     hz = 1120
     vgrad(c, [(0, 0xFF1B0C14), (.55, 0xFF6E2320), (1, 0xFFE0602F)], 0, hz)
     glow(c, 540, 700, 760, 0xFFFF7A35, .62)
@@ -480,7 +480,7 @@ def entry(c, t, u, b):
 
 
 def fall(c, t, u, b):
-    k0, k1 = b.cue(1) + .2, b.end(1)
+    k0, k1 = b.cue(1) + .2, b.end(1) + .6
     n = 4 + 9 * ramp(t, k0, k1 - k0)
     trade(c, t, b, n, False)
     i = int(n)
@@ -489,7 +489,7 @@ def fall(c, t, u, b):
     text(c, "Entry ₹100", 96, Y(100) - 20, 38, INK, "medium", .9, "left")
     q = out(ramp(t, k0, .3))
     text(c, f"Loss  ₹{loss:,.0f}", 540, 400, 108, mix(AMBER, RED, loss / 900), a=q, shadow=16)
-    text(c, "100 shares, no exit plan", 540, 290, 46, MUTED, "medium", out(ramp(t, .05, .3)))
+    text(c, "Example: 100 shares, no exit plan", 540, 290, 44, MUTED, "medium", out(ramp(t, .05, .3)))
     q = out(ramp(n, 7.1, .8))                               # the exit that was never set
     if q:
         c.drawLine(90, Y(EXIT), lerp(90, 990, q), Y(EXIT), paint(GREEN, .75, stroke=4))
@@ -525,15 +525,26 @@ def exitplan(c, t, u, b):
 
 
 def end(c, t, u, b):
-    vyuh(c, 2.4 + t * .1, z=1.3)
-    c.drawRect(skia.Rect.MakeWH(W, H), paint(0xFF08060A, .87))
-    glow(c, 540, 640, 700, 0xFF8A5520, .3)
-    q = out(ramp(t, .15, .4))
-    c.drawRoundRect(skia.Rect.MakeXYWH(300, 528, 56, 9), 3, 3, paint(AMBER, q))
-    text(c, "BUILD DIFFERENT", 376, 547, 44, INK, "medium", q, "left")
-    text(c, "Follow for more", 540, 710 + 24 * (1 - q), 112, INK, a=q, shadow=14)
-    text(c, "@builddifferent.trading", 540, 790, 44, AMBER, "medium", out(ramp(t, .4, .4)))
-    text(c, "Illustrative math, not market data. Education only.", 540, 1290, 32, MUTED, "regular", out(ramp(t, .5, .4)))
+    """A question people can answer in one word, over the last ride into the sun."""
+    field(c, t + 9, sun=(560, 760), calm=.35, speed=380)
+    x = lerp(150, 330, u)
+    c.drawOval(skia.Rect.MakeXYWH(x - 190, 1140, 960, 52), paint(0xFF000000, .5, blur=16))
+    chariot(c, x, 1165, 1.15, t, (0xFF7A4A34, 0xFF2E8C8A), (0xFF35558F, 0xFFF0B429), True, 0xFFC23B2E, aim=-33)
+    dust(c, t, x, 1172, 1.1)
+    vignette(c, .5)
+    text(c, "Who teaches next?", 540, 318, 100, INK, a=out(ramp(t, .05, .3)), shadow=18)
+    x = 92
+    for i, nm in enumerate(("Karna", "Arjuna", "Bhishma")):
+        q = out(ramp(t, .35 + i * .22, .3))
+        w = (270, 280, 322)[i]
+        r = skia.Rect.MakeXYWH(x, 368 + 26 * (1 - q), w, 92)
+        c.drawRoundRect(r, 46, 46, paint(0xFF120A10, .72 * q))
+        c.drawRoundRect(r, 46, 46, paint(GOLD, q, stroke=4))
+        text(c, nm, x + w / 2, r.top() + 63, 50, GOLD, a=q)
+        x += w + 12
+    q = out(ramp(t, 1.15, .35))
+    text(c, "Comment below", 540, 528, 44, INK, "medium", q, shadow=12)
+    text(c, "@builddifferent.trading", 540, 1262, 50, INK, "bold", out(ramp(t, .5, .4)), shadow=14)
 
 
 def _drums(a, z, step=.55):
@@ -541,26 +552,26 @@ def _drums(a, z, step=.55):
 
 
 BEATS = [
-    {"say": "He knew how to get in. He never learned how to get out.", "draw": hook, "lead": .35,
+    {"say": "He knew how to get in. He never learned how to get out.", "draw": hook, "lead": .12, "hits": lambda b: [0, b.cue(1) + .9],
      "sfx": lambda b: [(0, "boom"), (b.cue(1) + .8, "thud")] + _drums(.6, b.dur, 1.1)},
     {"say": "This is Abhimanyu, son of Arjuna. Day thirteen of the Mahabharata war.",
      "show": {"Day thirteen of the Mahabharata war.": "Day 13 of the Mahabharata war."},
      "draw": intro, "fade": .4, "sfx": lambda b: [(0, "conch"), (.3, "hooves"), (3.0, "hooves")] + _drums(.2, b.dur)},
-    {"say": "In front of him, the Chakravyuh. A spinning maze of soldiers. He had learned the way in, but not the way out.",
+    {"say": "In front of him, the Chakravyuh. A spinning maze of soldiers.",
      "draw": maze, "sfx": lambda b: [(0, "whoosh")] + _drums(.3, b.dur, 1.1)},
-    {"say": "He broke through, ring after ring. Then the rings closed behind him.", "draw": breakin,
+    {"say": "He broke through, ring after ring. Then the rings closed behind him.", "draw": breakin, "hits": lambda b: [b.cue(1) + .9],
      "sfx": lambda b: [(k, "clash") for k in np.linspace(.5, b.cue(1) - .2, 6)] + [(b.cue(1) + .9, "boom")] + _drums(.1, b.dur, .4)},
-    {"say": "He fought bravely. But he never came out.", "draw": stand, "fade": .4, "pad": .7,
+    {"say": "He fought bravely. But he never came out.", "draw": stand, "hits": lambda b: [.3, b.cue(1)], "pad": .5,
      "sfx": lambda b: [(.3, "clash"), (1.3, "clash"), (b.cue(1), "conch")]},
     {"say": "Traders do this every day. They plan the entry. They forget the exit.", "draw": entry,
      "sfx": lambda b: [(0, "whoosh"), (b.cue(1) + .2, "chime"), (b.cue(2) + .25, "miss")]},
-    {"say": "Say you buy at a hundred. It falls to ninety-five, then ninety, then eighty-five. A five hundred rupee loss becomes fifteen hundred.",
-     "show": {"Say you buy at a hundred.": "Say you buy at ₹100.",
-              "It falls to ninety-five, then ninety, then eighty-five.": "It falls to ₹95, then ₹90, then ₹85.",
+    {"say": "You buy at a hundred, with no exit. It falls to eighty-five. A five hundred rupee loss becomes fifteen hundred.",
+     "show": {"You buy at a hundred, with no exit.": "You buy at ₹100, with no exit.", "It falls to eighty-five.": "It falls to ₹85.",
               "A five hundred rupee loss becomes fifteen hundred.": "A ₹500 loss becomes ₹1,500."},
-     "draw": fall, "sfx": lambda b: [(b.cue(1) + .2 + k * (b.end(1) - b.cue(1) - .2) / 9, "thud") for k in range(9)] + [(b.cue(2) + 1.1, "boom")]},
+     "draw": fall, "hits": lambda b: [b.cue(2) + 1.1],
+     "sfx": lambda b: [(b.cue(1) + .2 + k * (b.end(1) + .4 - b.cue(1)) / 9, "thud") for k in range(9)] + [(b.cue(2) + 1.1, "boom")]},
     {"say": "Arjuna had Krishna guiding his chariot. You need a plan guiding yours.", "draw": guide, "fade": .5,
      "sfx": [(0, "conch"), (.4, "hooves"), (3.4, "hooves")]},
-    {"say": "Know your exit, before you enter.", "draw": exitplan, "pad": .9, "sfx": [(.2, "whoosh"), (1.6, "chime")]},
-    {"say": "Follow Build Different for more.", "show": {"Follow Build Different for more.": ""}, "draw": end, "min": 3.0, "sfx": [(.2, "chime")]},
+    {"say": "Know your exit, before you enter.", "draw": exitplan, "pad": .6, "sfx": [(.2, "whoosh"), (1.6, "chime")]},
+    {"say": "Which warrior should teach the next lesson?", "show": {"Which warrior should teach the next lesson?": ""}, "draw": end, "min": 3.6, "fade": .3, "sfx": lambda b: [(0, "conch"), (.3, "hooves"), (1.15, "chime")]},
 ]

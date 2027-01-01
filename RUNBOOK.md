@@ -88,10 +88,15 @@ Writing a new story (`content/stories/story-NN-<slug>.py`; copy the structure of
    reference (a tiger story by another page) set the format only, so do not make a tiger story.
 3. Write 7-9 beats, 60-135 words: a hook with the key number and big on-screen text in the very first frame (it is
    the grid thumbnail), the animal, its problem, the trader's version on a chart, the better version, the one-line
-   lesson, then the follow ending. Plain spoken English, short sentences, numbers as words in `say` and as digits
+   lesson, then the ending (below). Plain spoken English, short sentences, numbers as words in `say` and as digits
    in `show`. All numbers come from the lesson or are computed in the file. All content rules in SCHEMA.md apply.
 4. Draw with the toolkit in `bd/story.py` (gradients, glow, particles, smooth paths, meters, dots, candles, captions).
    Animals are built from smooth outlines with shading, a lit edge and constant small movement. Add sounds to `_fx`.
+   Pace and finish (Ad's feedback, 1 Jan 2027: it must look fully professional and made to spread): aim for 35-48 s,
+   `"speed": 1.03` in META, no beat over 8 s, no two beats that say the same thing. Put 5-9 `keys` in META (caption
+   words shown in amber) and `hits` on the big moments (camera shake). End on a strong scene with a question people can
+   answer in one word, the handle, and no small print: the disclaimer stays in the caption, and a chart with made-up
+   numbers says "Example" in its heading. Copy the `end` beat of story-02. Only promise a next episode that will be made.
 5. Look at stills from every beat, and at the moments where things move. Fix anything cut off, overlapping, crude or
    anatomically wrong. Text stays between y 230 and y 1440. Then render, and check a contact sheet of the video.
 

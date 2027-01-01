@@ -212,14 +212,14 @@ def vignette(c, a=.55):
 
 # ---------------------------------------------------------------- timing ---
 class Beat:
-    def __init__(self, spec, start):
+    def __init__(self, spec, start, speed=None):
         from . import voice
         self.spec, self.start, self.clips = spec, start, []
-        self.fade = spec.get("fade", .3)
+        self.fade = spec.get("fade", .18)
         at = spec.get("lead", .25)
         for s in re.split(r"(?<=[.?!])\s+", spec.get("say", "").strip()):
             if s:
-                y = voice.say(s)
+                y = voice.say(s, speed=speed or voice.SPEED)
                 self.clips.append((at, s, y))
                 at += len(y) / A.SR + spec.get("gap", .22)
         self.dur = max(at + spec.get("pad", .35), spec.get("min", 0))
@@ -254,7 +254,7 @@ def captions(beats):
             d, tot, t0 = len(y) / A.SR, sum(len(p) + 3 for p in parts), b.start + at
             for p in parts:
                 t1 = t0 + d * (len(p) + 3) / tot
-                res.append([t0, t1, p])
+                res.append([t0, t1, p, b.keys])
                 t0 = t1
             res[-1][1] += .15
     return res
@@ -271,7 +271,10 @@ def load(sid):
 def plan(mod):
     beats, t = [], 0.0
     for s in mod.BEATS:
-        b = Beat(s, t)
+        b = Beat(s, t, mod.META.get("speed"))
+        b.keys = {k.lower() for k in mod.META.get("keys", [])}
+        hits = s.get("hits", [])
+        b.hits = hits(b) if callable(hits) else hits
         b.dur = round(b.dur * FPS) / FPS
         beats.append(b)
         t += b.dur
@@ -285,6 +288,12 @@ def draw_frame(c, t, beats, caps, total):
     lt = t - b.start
     c.clear(skia.ColorBLACK)
     c.save()
+    e = [lt - h for h in b.hits if 0 <= lt - h < .5]        # hits: a short camera shake and punch-in on a moment
+    if e:
+        k = np.exp(-e[-1] * 9)
+        c.translate(W / 2 + 16 * k * np.sin(e[-1] * 75), H / 2 + 12 * k * np.cos(e[-1] * 62))
+        c.scale(1 + .045 * k, 1 + .045 * k)
+        c.translate(-W / 2, -H / 2)
     b.spec["draw"](c, lt, lt / b.dur, b)
     c.restore()
     if i and lt < b.fade:                                   # cross-fade from the previous beat
@@ -292,13 +301,26 @@ def draw_frame(c, t, beats, caps, total):
         c.saveLayerAlpha(None, int(255 * (1 - smooth(lt / b.fade))))
         pb.spec["draw"](c, pb.dur + lt, 1.0, pb)
         c.restore()
-    for t0, t1, s in caps:
+    for t0, t1, s, keys in caps:                            # big captions; key words and numbers in amber
         if t0 <= t < t1:
-            f = font("bold", 50)
-            w = f.measureText(s)
-            q = out((t - t0) / .12)
-            c.drawRoundRect(skia.Rect.MakeXYWH(W / 2 - w / 2 - 28, CAP_Y - 54, w + 56, 78), 18, 18, paint(0xFF05080D, .6 * q))
-            text(c, s, W / 2, CAP_Y, 50, INK, "bold", q)
+            size = 60
+            while font("bold", size).measureText(s) > 900:
+                size -= 2
+            f = font("bold", size)
+            words, sp = s.split(), f.measureText(" ")
+            w = sum(f.measureText(x) for x in words) + sp * (len(words) - 1)
+            q = out((t - t0) / .13)
+            c.save()
+            c.translate(W / 2, CAP_Y - 20)
+            c.scale(.86 + .14 * q, .86 + .14 * q)
+            x = -w / 2
+            for wd in words:
+                k = AMBER if wd.strip(".,?!").lower() in keys or any(ch.isdigit() for ch in wd) else INK
+                c.drawString(wd, x, 20, f, paint(0xFF000000, .95 * q, stroke=13))
+                c.drawString(wd, x, 24, f, paint(0xFF000000, .6 * q, blur=9))
+                c.drawString(wd, x, 20, f, paint(k, q))
+                x += f.measureText(wd) + sp
+            c.restore()
     if total - t < .25:
         c.drawRect(skia.Rect.MakeWH(W, H), paint(0xFF000000, .8 * (1 - (total - t) / .25)))
 
