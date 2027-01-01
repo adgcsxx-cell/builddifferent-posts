@@ -352,5 +352,11 @@
   "date": "2026-12-31",
   "file": "reels/2026-12-31-59-starting-later.mp4",
   "result": "media id 18350204698275078"
+ },
+ {
+  "id": "60-fixed-percent-risk",
+  "date": "2027-01-01",
+  "file": "reels/2027-01-01-60-fixed-percent-risk.mp4",
+  "result": "media id 18224590846360411"
  }
 ]
