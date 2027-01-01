@@ -37,7 +37,7 @@ def gap(i, t):
     return 1.1 + i * 1.9 + (1 if i % 2 else -1) * t * (.34 - .03 * i)
 
 
-def vyuh(c, t, closed=0.0, danger=0.0, z=1.0, hero=None, trail=(), exit_path=0.0):
+def vyuh(c, t, closed=0.0, danger=0.0, z=1.0, hero=None, trail=(), exit_path=0.0, CY=CY):
     vgrad(c, [(0, 0xFF140B14), (.45, 0xFF2B1713), (1, 0xFF090507)])
     glow(c, CX, CY, 900, mix(0xFF9A5A22, 0xFFA3231C, danger), .36)
     c.save()
@@ -366,10 +366,10 @@ def dust(c, t, x, y, s=1.0):
 # ------------------------------------------------------------------- beats ---
 def hook(c, t, u, b):
     q = smooth(ramp(t, b.cue(1) - .1, 1.3))
-    vyuh(c, t + 3, closed=lerp(.25, 1, q), danger=q, z=1.02 + .05 * u, hero=(0, 0))
+    vyuh(c, t + 3, closed=lerp(.25, 1, q), danger=q, z=.86 + .04 * u, hero=(0, 0), CY=985)
     vignette(c, .6)
-    text(c, "He knew the way in.", 540, 300, 88, INK, shadow=16)
-    text(c, "Not the way out.", 540, 404, 88, mix(AMBER, RED, q * .8), shadow=16)
+    text(c, "He knew the way in.", 540, 535, 96, INK, shadow=16)
+    text(c, "Not the way out.", 540, 645, 96, mix(AMBER, RED, q * .8), shadow=16)
 
 
 def intro(c, t, u, b):
