@@ -95,6 +95,19 @@ Writing a new story (`content/stories/story-NN-<slug>.py`; copy the structure of
 5. Look at stills from every beat, and at the moments where things move. Fix anything cut off, overlapping, crude or
    anatomically wrong. Text stays between y 230 and y 1440. Then render, and check a contact sheet of the video.
 
+#### Mahabharata series
+
+Ad asked for this on 1 Jan 2027, alongside the nature stories. Story 02 (Abhimanyu) is the first; its file has reusable
+figures (archer, charioteer, chariot, horse, Chakravyuh). Tell each episode with respect: stay true to the epic, never
+make a sacred figure a joke, a trader or someone who endorses trading, and draw our own figures, not the look of any TV
+show, film or comic. Say a name's sound in `PRON` in `bd/voice.py`. Ideas, not yet made or approved one by one:
+- Arjuna sees only the bird's eye: follow one setup, ignore the noise
+- Karna gives away his armour: trading without a stop or hedge
+- Yudhishthira's dice game: raising the stake to win back losses
+- Krishna's advice to act without clinging to the result: process over outcome
+- Bhishma's vow: a rule kept after the facts have changed
+- Ekalavya: practice and a journal
+
 ### Meme Reels
 
 `next_reel` can be a meme id (`meme-...`, from `content/memes.json`) after a finished pair or single Reel. It

@@ -22,6 +22,11 @@ VOCAB = json.load(open(os.path.join(os.path.dirname(__file__), "voice_vocab.json
 MAP = [("ʲ", ""), ("eɪ", "A"), ("aɪ", "I"), ("ɔɪ", "Y"), ("oʊ", "O"), ("aʊ", "W"), ("tʃ", "ʧ"), ("dʒ", "ʤ"),
        ("ɜːɹ", "ɜɹ"), ("ɜː", "ɜɹ"), ("ɚ", "əɹ"), ("əl", "ᵊl"), ("ɐ", "ə"), ("r", "ɹ"), ("x", "k"), ("ɬ", "l"),
        ("ː", ""), ("ɹɹ", "ɹ"), ("\u0329", ""), ("\u032a", ""), ("o", "ɔ"), ("e", "A")]
+# Names the American phonemizer gets wrong, in the model's own phonemes
+PRON = {"Abhimanyu": "ˌʌbɪmˈʌnju", "Arjuna": "ˈɑɹʤʊnə", "Arjun": "ˈɑɹʤʊn", "Krishna": "kɹˈɪʃnə", "Karna": "kˈɑɹnə",
+        "Mahabharata": "məhˌɑbˈɑɹətə", "Chakravyuh": "ʧˌʌkɹəvjˈu", "Bhishma": "bˈiʃmə", "Drona": "dɹˈOnə",
+        "Yudhishthira": "jʊdˈɪʃtɪɹə", "Duryodhana": "dʊɹjˈOdənə", "Ekalavya": "ˌAkəlˈʌvjə", "Bhima": "bˈimə",
+        "Draupadi": "dɹˈWpədi", "Shakuni": "ʃəkˈuni", "Kurukshetra": "kˌʊɹʊkʃˈAtɹə"}
 _state = {}
 
 
@@ -51,17 +56,28 @@ def _setup():
     _state["voices"] = os.path.join(nm, "kokoro-js", "voices")
 
 
-def phonemes(text):
-    _setup()
-    ps = _state["g2p"].phonemize([text], strip=True)[0]
+def _plain(text):
+    ps = _state["g2p"].phonemize([text], strip=True)[0] if text.strip(" .,?!;:'") else text
     for a, b in MAP:
         ps = ps.replace(a, b)
-    return re.sub(r"\s+", " ", "".join(c for c in ps if c in VOCAB))
+    return ps
+
+
+def phonemes(text):
+    _setup()
+    parts = re.split(r"\b(" + "|".join(sorted(PRON, key=len, reverse=True)) + r")\b", text)
+    ps = ""
+    for i, p in enumerate(parts):
+        if i % 2:
+            ps += PRON[p]
+        elif p:                                             # keep the spaces that touch a name
+            ps += " " * p[0].isspace() + _plain(p).strip() + " " * p[-1].isspace()
+    return re.sub(r"\s+", " ", "".join(c for c in ps if c in VOCAB)).strip()
 
 
 def say(text, voice=VOICE, speed=SPEED):
     """Narration is cached by text, so rebuilding a story after a drawing fix is quick."""
-    key = hashlib.sha256(f"{voice}|{speed}|{text}|{MAP}".encode()).hexdigest()[:20]
+    key = hashlib.sha256(f"{voice}|{speed}|{text}|{MAP}{[v for k, v in PRON.items() if k in text]}".encode()).hexdigest()[:20]
     path = os.path.join(CACHE, "clips", key + ".npy")
     if os.path.exists(path):
         return np.load(path)

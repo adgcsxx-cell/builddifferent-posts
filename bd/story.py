@@ -168,6 +168,20 @@ def meter(c, x, y, w, h, v, colour=AMBER, label=None, value=None, a=1.0, warn=.6
         text(c, value, x + w, y - 20, 38, k, "bold", a, "right", shadow=6)
 
 
+def limb(c, pts, widths, p):
+    """Tapered arm or leg through joints, drawn as one filled shape."""
+    path = skia.Path()
+    for (x0, y0), (x1, y1), w0, w1 in zip(pts, pts[1:], widths, widths[1:]):
+        d = max(1e-6, np.hypot(x1 - x0, y1 - y0))
+        nx, ny = (y1 - y0) / d, -(x1 - x0) / d
+        seg = skia.Path()
+        seg.addPoly([(x0 + nx * w0, y0 + ny * w0), (x1 + nx * w1, y1 + ny * w1), (x1 - nx * w1, y1 - ny * w1),
+                     (x0 - nx * w0, y0 - ny * w0)], True)
+        c.drawPath(seg, p)
+    for (x, y), w in zip(pts, widths):
+        c.drawCircle(x, y, w, p)
+
+
 def dots(c, n, done, cx, y, colour=RED, gap=52, r=13, a=1.0):
     for i in range(n):
         x = cx + (i - (n - 1) / 2) * gap
@@ -366,6 +380,26 @@ def _fx(kind, rng):
         return A.impact(rng) * .7
     if kind == "chime":
         return A.bell(A.hz(76)) * .16
+    if kind == "conch":                                     # shankh: a swelling horn note
+        t = T(2.8)
+        f = 233 * (1 - .10 * np.exp(-t * 5)) * (1 + .004 * np.sin(2 * np.pi * 5.5 * t))
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        y = sum(np.sin(k * ph) / k ** 1.15 for k in range(1, 8)) + .12 * A._bp(rng.standard_normal(len(t)), 400, 2200)
+        return y * (1 - np.exp(-t * 5)) * np.clip((2.8 - t) / .9, 0, 1) * .13
+    if kind == "drum":                                      # nagada: low war drum
+        t = T(.9)
+        y = np.sin(2 * np.pi * np.cumsum(58 + 60 * np.exp(-t * 26)) / SR) * np.exp(-t * 5.5)
+        return (y + .25 * A._lp(rng.standard_normal(len(t)), 900) * np.exp(-t * 28)) * .55
+    if kind == "hooves":
+        y = np.zeros(int(3.2 * SR))
+        for b in range(8):
+            for o in (0, .11, .2):
+                d, i = T(.09), int((b * .38 + o) * SR)
+                y[i:i + len(d)] += A._bp(rng.standard_normal(len(d)), 140, 900) * np.exp(-d * 45) * .5
+        return y
+    if kind == "clash":
+        t = T(1.1)
+        return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in ((1870, 7), (2730, 9), (4120, 12), (5360, 15))) * .06
     raise ValueError(f"unknown sound {kind}")
 
 
