@@ -63,6 +63,38 @@ one or two short text beats, and a follow ending, over original generated sound.
 7. `python3 build.py mark-reel <id> --date <date> --file <file> --result "<link or result>"`, commit and push.
 8. Report: one line with the lesson title, part 1 or 2, and the Reel link.
 
+### Story Reels (the daily format since January 2027)
+
+Ad asked on 1 Jan 2027 for one narrated, illustrated story Reel a day in place of the short text Reels, and reviews
+each one. A story is 30-55 s: an animal or nature scene explains one lesson, cutting between the scene and charts.
+`next_reel` picks the first story in `content/stories/` that has no Reel yet and no `"hold": True` line in its META
+(after any promised part 2). With no story ready it falls back to a meme or short Reel, so a day is never missed.
+
+**The review window.** Each run publishes the story that Ad was sent the day before, then makes the next one and sends
+him that video. It goes out at the next run unless he says otherwise. If he asks for a change, fix the story file and
+send the new video. If he says stop or not yet, add `"hold": True,` on its own line in META, commit and push.
+
+Setup: `pip install --break-system-packages -q pillow numpy fonttools scipy skia-python onnxruntime phonemizer-fork espeakng-loader`.
+The voice (`bd/voice.py`, Kokoro-82M, Apache-2.0) downloads itself from npm once per machine and costs nothing.
+
+- `python3 build.py reel-preview <story id> [seconds ...]` writes stills (two per beat, or the times you give).
+- `python3 build.py reel --date <date>` renders it. This takes 5-8 minutes, so run it in the background and poll.
+- `mark-reel` works as for any Reel. Files are 8-12 MB each; commit only the final render.
+
+Writing a new story (`content/stories/story-NN-<slug>.py`; copy the structure of `story-01-whale-breath.py`):
+1. Choose a lesson whose point has a true parallel in nature, and a different animal, setting and palette from the
+   last ten stories. The nature facts must be true; look them up if unsure. Rotate pillars.
+2. Everything is our own drawing and wording. Never copy another page's characters, script, scenes or music. Ad's
+   reference (a tiger story by another page) set the format only, so do not make a tiger story.
+3. Write 7-9 beats, 60-135 words: a hook with the key number and big on-screen text in the very first frame (it is
+   the grid thumbnail), the animal, its problem, the trader's version on a chart, the better version, the one-line
+   lesson, then the follow ending. Plain spoken English, short sentences, numbers as words in `say` and as digits
+   in `show`. All numbers come from the lesson or are computed in the file. All content rules in SCHEMA.md apply.
+4. Draw with the toolkit in `bd/story.py` (gradients, glow, particles, smooth paths, meters, dots, candles, captions).
+   Animals are built from smooth outlines with shading, a lit edge and constant small movement. Add sounds to `_fx`.
+5. Look at stills from every beat, and at the moments where things move. Fix anything cut off, overlapping, crude or
+   anatomically wrong. Text stays between y 230 and y 1440. Then render, and check a contact sheet of the video.
+
 ### Meme Reels
 
 `next_reel` can be a meme id (`meme-...`, from `content/memes.json`) after a finished pair or single Reel. It

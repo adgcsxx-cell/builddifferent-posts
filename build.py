@@ -18,6 +18,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import sys
 
 from PIL import Image
@@ -38,6 +39,32 @@ def memes_by_id(approved_only=False):
 
 TYPES = set(render.SLIDES)
 CHART_KINDS = set(render.CHARTS)
+
+
+def story_ids(ready_only=False):
+    """Story Reels (content/stories/<id>.py) in order. A story with "hold": True in META is never picked."""
+    import glob
+    ids = sorted(os.path.splitext(os.path.basename(p))[0] for p in glob.glob(os.path.join(HERE, "content", "stories", "story-*.py")))
+    if not ready_only:
+        return ids
+    have = {r["id"] for r in load(REELS, [])}
+    return [i for i in ids if i not in have and not re.search(r'^\s*"hold":\s*True', open(
+        os.path.join(HERE, "content", "stories", i + ".py"), encoding="utf-8").read(), re.M)]
+
+
+def validate_story(mod, sid, lib):
+    """Problems with a story's text (empty list = fine). Its pictures still have to be looked at."""
+    m, errs = mod.META, []
+    if m.get("id") != sid:
+        errs.append("META id must match the file name")
+    if m.get("lesson") not in lib:
+        errs.append("META lesson must be a lesson id (its numbers back the story)")
+    if not m.get("title") or not m.get("caption") or not 1 <= len(m.get("hashtags", [])) <= 5:
+        errs.append("needs a title, a caption and 1-5 hashtags")
+    words = sum(len(b.get("say", "").split()) for b in mod.BEATS)
+    if not 60 <= words <= 135:
+        errs.append(f"narration is {words} words; aim for 60-135 (about 30-55 s)")
+    return errs
 
 
 def load(path, default):
@@ -244,17 +271,22 @@ def reel_candidate(today, reels, posted, lib, want_id=None):
     """Which lesson gets today's Reel.
     1. `want_id` if given.
     2. Part 2 of a pair: if the last Reel's script names a `next` lesson that has no Reel yet.
+       Then the first story Reel that is ready (content/stories/), if there is one.
     3. An approved, unused meme (content/memes.json), when the last Reel was not a meme.
     4. Otherwise the oldest carousel posted before today that has no Reel yet.
     5. Otherwise the earliest unposted library lesson with a reel script."""
     have = {r["id"] for r in reels}
     memes = memes_by_id()
     if want_id:
-        return want_id if want_id in lib or want_id in memes else None
+        return want_id if want_id in lib or want_id in memes or want_id in story_ids() else None
     if reels:
         nxt = lib.get(reels[-1]["id"], {}).get("reel", {}).get("next")
         if nxt and nxt not in have and nxt in lib:
             return nxt
+    stories = story_ids(ready_only=True)                    # the daily format since January 2027
+    if stories:
+        return stories[0]
+    if reels:
         # a meme after every finished pair or single Reel (never after a meme, never inside a pair)
         if reels[-1]["id"] not in memes:
             for mid in memes_by_id(approved_only=True):
@@ -386,6 +418,21 @@ def cmd_reel(a):
     if pid is None:
         print(json.dumps({"error": "no lesson is waiting for a Reel" if not a.id else f"unknown lesson {a.id}"}))
         return 2
+    if pid in story_ids():
+        from bd import story
+        mod = story.load(pid)
+        errs = validate_story(mod, pid, lib)
+        if errs:
+            print(json.dumps({"error": "story problems", "id": pid, "problems": errs}, ensure_ascii=False))
+            return 3
+        path, secs = story.make(mod, os.path.join(HERE, "reels", f"{today}-{pid}.mp4"))
+        problems = reel.check_specs(path)
+        rel = os.path.relpath(path, HERE)
+        print(json.dumps({"id": pid, "part": None, "kind": "story", "title": mod.META["title"], "file": rel,
+                          "url": urls_for([rel])[0], "seconds": round(secs, 1),
+                          "mb": round(os.path.getsize(path) / 1e6, 2), "problems": problems,
+                          "caption": meme_caption(mod.META)}, ensure_ascii=False, indent=1))
+        return 4 if problems else 0
     memes = memes_by_id()
     if pid in memes:
         m = memes[pid]
@@ -422,6 +469,12 @@ def cmd_reel(a):
 
 def cmd_reel_preview(a):
     from bd import short
+    if a.id in story_ids():
+        from bd import story
+        files, beats, total = story.stills(story.load(a.id), [float(x) for x in (a.times or [])], os.path.join(HERE, "preview", f"reel-{a.id}"))
+        print("\n".join(files))
+        print(f"beats (start, length): {beats}; total {total:.1f} s")
+        return 0
     lib = {p["id"]: p for p in load(LIB, {"posts": []})["posts"]}
     memes = memes_by_id()
     if a.id in memes:
@@ -469,7 +522,8 @@ def cmd_status(_):
     scripted = [p["id"] for p in lib["posts"] if p.get("reel") and p["id"] not in {r["id"] for r in reels}]
     print(json.dumps({"posted": len(done), "remaining": len(left), "next": left[:3],
                       "reels_posted": len(reels), "next_reel": nxt,
-                      "next_reel_has_script": bool(nxt and (nxt in memes_by_id() or lib_by_id[nxt].get("reel"))),
+                      "next_reel_has_script": bool(nxt and (nxt in memes_by_id() or nxt in story_ids() or lib_by_id[nxt].get("reel"))),
+                      "stories_ready": story_ids(ready_only=True),
                       "unused_reel_scripts": len(scripted),
                       "lessons_without_reel": sum(1 for p in lib["posts"] if p["id"] not in {r["id"] for r in reels}),
                       "unused_memes_approved": sum(1 for k in memes_by_id(True) if k not in {r["id"] for r in reels}),
@@ -503,6 +557,7 @@ def main():
     s.add_argument("--force", action="store_true", help="make one even if a Reel is recorded for today")
     s = sub.add_parser("reel-preview")
     s.add_argument("id")
+    s.add_argument("times", nargs="*", help="stories only: seconds to capture (default: two per beat)")
     s = sub.add_parser("mark-reel")
     s.add_argument("id")
     s.add_argument("--date", required=True)
