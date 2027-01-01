@@ -12899,6 +12899,333 @@
      }
     ]
    }
+  },
+  {
+   "id": "70-cut-size-in-drawdown",
+   "pillar": "Risk",
+   "label": "Lesson 70 · Risk",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Risk",
+     "title": "Halve your risk after a **10%** drawdown and 20 losses cost **23%**, not **33%**.",
+     "sub": "A simple rule for the bad stretches."
+    },
+    {
+     "type": "chart",
+     "title": "Same 20 losses, two rules",
+     "body": "Both start at **2%** risk a trade. One halves to **1%** once the account is more than **10%** below its start.",
+     "chart": {
+      "kind": "line",
+      "title": "Account, starting at 100",
+      "x": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "series": [
+       {
+        "name": "Always 2%",
+        "values": [
+         100.0,
+         98.0,
+         96.0,
+         94.1,
+         92.2,
+         90.4,
+         88.6,
+         86.8,
+         85.1,
+         83.4,
+         81.7,
+         80.1,
+         78.5,
+         76.9,
+         75.4,
+         73.9,
+         72.4,
+         70.9,
+         69.5,
+         68.1,
+         66.8
+        ],
+        "end_label": "66.8"
+       },
+       {
+        "name": "Halve below -10%",
+        "values": [
+         100.0,
+         98.0,
+         96.0,
+         94.1,
+         92.2,
+         90.4,
+         88.6,
+         87.7,
+         86.8,
+         86.0,
+         85.1,
+         84.2,
+         83.4,
+         82.6,
+         81.7,
+         80.9,
+         80.1,
+         79.3,
+         78.5,
+         77.7,
+         77.0
+        ],
+        "focus": true,
+        "end_label": "77.0"
+       }
+      ],
+      "y_format": "{:.0f}",
+      "x_label": "Losses in a row",
+      "end_dots": true,
+      "vlines": [
+       {
+        "x": 6,
+        "label": "Cut to 1%"
+       }
+      ]
+     },
+     "note": "Math: 20 straight losses, no costs. Not market data or a forecast."
+    },
+    {
+     "type": "compare",
+     "title": "After 20 losses in a row",
+     "cards": [
+      {
+       "name": "Always 2%",
+       "rows": [
+        [
+         "Left",
+         "₹66,761"
+        ],
+        [
+         "Needs",
+         "+49.8%"
+        ]
+       ],
+       "result": "-33.2%",
+       "result_label": "Drawdown",
+       "pill": "Fixed",
+       "neutral": true
+      },
+      {
+       "name": "Halve below -10%",
+       "rows": [
+        [
+         "Left",
+         "₹76,957"
+        ],
+        [
+         "Needs",
+         "+29.9%"
+        ]
+       ],
+       "result": "-23.0%",
+       "result_label": "Drawdown",
+       "pill": "Rule",
+       "good": true
+      }
+     ],
+     "body": "₹1,00,000 account. The rule kicks in after **6** losses, when the account falls below ₹90,000."
+    },
+    {
+     "type": "text",
+     "title": "What it costs",
+     "body": "Smaller risk means each win adds less, so the climb back is slower per trade.\nIn this math, both rules still need the same **11** wins of 2R to get back to ₹1,00,000, because the rule's hole is shallower. Full risk returns once the account is back above ₹90,000.",
+     "callout": "It limits the damage. It does not fix a strategy with no edge."
+    },
+    {
+     "type": "checklist",
+     "title": "Setting your own rule",
+     "items": [
+      "Pick the drawdown level before you need it",
+      "Decide the smaller risk size in advance",
+      "Write down when full size comes back",
+      "Never raise size to win losses back faster"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "A losing streak hurts less if your size shrinks while it happens.\n\nIllustrative math, ₹1,00,000 account, 20 losses in a row, no costs:\n\n• Always 2% a trade: ₹66,761 left (-33.2%), needs +49.8% to recover\n• 2%, halved to 1% once the account is more than 10% down: ₹76,957 left (-23.0%), needs +29.9%\n\nThe rule kicks in after 6 losses. In this math, both need the same 11 wins of 2R to get back to the start, because the hole is shallower.\n\nIt limits the damage. It does not fix a strategy with no edge.\n\n(Illustrative math, not market data or a promise of returns.)\n\nDo you have a rule for cutting size in a drawdown?",
+   "hashtags": [
+    "#riskmanagement",
+    "#positionsizing",
+    "#tradingeducation",
+    "#drawdown",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "Risk math",
+    "hook": "Halve your risk after a **10%** drawdown: 20 losses cost **23%**, not **33%**.",
+    "chart_slide": 2,
+    "chart_kicker": "Same 20 losses, two rules",
+    "scenes": [
+     {
+      "lines": [
+       "Start: 2% risk a trade",
+       "Below -10%: cut to **1%**",
+       "Always 2%: **-33.2%**",
+       "With the rule: **-23.0%**"
+      ]
+     },
+     {
+      "big": [
+       "Shrink size in the storm.",
+       "Write the rule **before** it starts."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "71-edge-times-trades",
+   "pillar": "Systems",
+   "label": "Lesson 71 · Systems",
+   "slides": [
+    {
+     "type": "cover",
+     "kicker": "Systems",
+     "title": "A **0.1R** edge can beat a **0.3R** edge. Count the trades.",
+     "sub": "Edge per trade is only half the story."
+    },
+    {
+     "type": "formula",
+     "title": "Yearly result",
+     "formula": "Edge per trade\n× trades per year",
+     "body": "System A: **0.1R** × 200 trades = **20R** a year.\nSystem B: **0.3R** × 30 trades = **9R** a year."
+    },
+    {
+     "type": "chart",
+     "title": "After costs",
+     "body": "Now take **0.05R** of costs off every trade. A pays costs 200 times, B only 30.",
+     "chart": {
+      "kind": "bar",
+      "title": "Yearly result after 0.05R costs (R)",
+      "categories": [
+       "System A",
+       "System B"
+      ],
+      "values": [
+       10.0,
+       7.5
+      ],
+      "value_format": "{:.1f}R",
+      "highlight": [
+       0
+      ],
+      "label_all": true
+     },
+     "note": "Math with assumed edges and costs. Not a real system or a forecast."
+    },
+    {
+     "type": "compare",
+     "title": "If costs rise to 0.1R",
+     "cards": [
+      {
+       "name": "System A",
+       "rows": [
+        [
+         "Edge",
+         "0.1R"
+        ],
+        [
+         "Trades",
+         "200"
+        ]
+       ],
+       "result": "0R",
+       "result_label": "Per year",
+       "pill": "Fragile",
+       "neutral": true
+      },
+      {
+       "name": "System B",
+       "rows": [
+        [
+         "Edge",
+         "0.3R"
+        ],
+        [
+         "Trades",
+         "30"
+        ]
+       ],
+       "result": "6R",
+       "result_label": "Per year",
+       "pill": "Robust",
+       "good": true
+      }
+     ],
+     "body": "A thin edge traded often is powerful, but very sensitive to costs and slippage. A thick edge traded rarely survives higher costs."
+    },
+    {
+     "type": "checklist",
+     "title": "Comparing two systems",
+     "items": [
+      "Multiply edge by trades per year",
+      "Subtract costs per trade, then multiply",
+      "Test with costs doubled",
+      "Check the edge holds across enough trades"
+     ]
+    },
+    {
+     "type": "cta"
+    }
+   ],
+   "caption": "Edge per trade is only half the story. How often you can trade it is the other half.\n\nIllustrative math:\n\n• System A: 0.1R a trade × 200 trades = 20R a year\n• System B: 0.3R a trade × 30 trades = 9R a year\n\nTake 0.05R of costs off each trade: A makes 10R, B makes 7.5R.\nRaise costs to 0.1R: A makes 0R, B still makes 6R.\n\nA thin edge traded often can win, but costs and slippage can wipe it out. Always test with costs doubled.\n\n(Illustrative math, not a real system or a promise of returns.)\n\nDo you know your edge per trade and your trades per year?",
+   "hashtags": [
+    "#tradingsystems",
+    "#expectancy",
+    "#tradingeducation",
+    "#backtesting",
+    "#stockmarketindia"
+   ],
+   "reel": {
+    "kicker": "System math",
+    "hook": "A **0.1R** edge can beat a **0.3R** edge. Count the trades.",
+    "chart_slide": 3,
+    "chart_kicker": "After 0.05R costs",
+    "scenes": [
+     {
+      "lines": [
+       "A: 0.1R × 200 trades = **20R**",
+       "B: 0.3R × 30 trades = **9R**",
+       "Costs 0.1R: A **0R**, B **6R**"
+      ]
+     },
+     {
+      "big": [
+       "Edge × trades, minus costs.",
+       "Test with costs **doubled**."
+      ]
+     }
+    ]
+   }
   }
  ]
 }
