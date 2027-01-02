@@ -88,8 +88,8 @@ The voice (`bd/voice.py`, Kokoro-82M, Apache-2.0) downloads itself from npm once
 Different Trading" (Zapier LinkedInCLIAPI, action `share`, connection 0288c746-cb33-81bb-a050-795471f02d7b).
 - Get the Reel's link: GET https://graph.facebook.com/v21.0/<media id>?fields=permalink with the Instagram GET tool.
 - `comment`: 60-120 words in short lines: the story in two lines, the trading parallel, the example numbers, the
-  question from the Reel's ending, "Watch the 45-second story: <link>", "(Example numbers, for education only. Not
-  investment advice.)", then 3 hashtags. `visibility__code` "anyone"; `content__title` the story title;
+  question from the Reel's ending, "Watch the 45-second story: <link>", "Example numbers, for education only. Not
+  investment advice." (no brackets, LinkedIn can cut the text at them), then 3 hashtags. `visibility__code` "anyone"; `content__title` the story title;
   `content__description` one line; `content__submitted_url` the Reel link; `content__submitted_image_url` the
   `cover_url` printed by `build.py reel` (commit the .jpg with the video).
 - Share once. Retry only if the error clearly says nothing was posted. A LinkedIn failure never blocks Instagram.
@@ -117,12 +117,12 @@ Writing a new story (`content/stories/story-NN-<slug>.py`; copy the structure of
 
 #### Mahabharata series
 
-Ad asked for this on 1 Jan 2027, alongside the nature stories. Story 02 (Abhimanyu) is the first; its file has reusable
-figures (archer, charioteer, chariot, horse, Chakravyuh). Tell each episode with respect: stay true to the epic, never
+Ad asked for this on 1 Jan 2027, alongside the nature stories. Stories 02 (Abhimanyu) and 03 (Karna) have reusable
+figures (archer, charioteer, chariot, horse, Chakravyuh, armoured warrior, ascetic, river at dawn). Tell each episode with respect: stay true to the epic, never
 make a sacred figure a joke, a trader or someone who endorses trading, and draw our own figures, not the look of any TV
 show, film or comic. Say a name's sound in `PRON` in `bd/voice.py`. Ideas, not yet made or approved one by one:
 - Arjuna sees only the bird's eye: follow one setup, ignore the noise
-- Karna gives away his armour: trading without a stop or hedge
+- (made: story 03) Karna gives away his armour: removing a stop once the trade is on
 - Yudhishthira's dice game: raising the stake to win back losses
 - Krishna's advice to act without clinging to the result: process over outcome
 - Bhishma's vow: a rule kept after the facts have changed
